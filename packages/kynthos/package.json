@@ -2,7 +2,7 @@
   "name": "@kynthos/ui",
   "version": "0.6.0",
   "description": "Kynthos design system — React 19 components, tokens, and themes.",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "type": "module",
   "sideEffects": [
     "**/*.css"

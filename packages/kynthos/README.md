@@ -58,4 +58,4 @@ To own the source instead of depending on the published package, the companion C
 
 ## License
 
-MIT. See `LICENSE`.
+Apache-2.0. See `LICENSE`. The license does not grant rights to the Kynthos name or logo.

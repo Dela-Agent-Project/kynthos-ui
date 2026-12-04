@@ -58,4 +58,6 @@ npm run deploy       # build + wrangler deploy（ui.changyo.me）
 
 ## 许可
 
-组件思路参考 astryx（MIT）；如复制了具体代码片段，会在 `research/astryx-attribution.md` 登记并在文件头注明来源。
+本仓库以 Apache-2.0 发布，见 [LICENSE](./LICENSE)，Copyright 2026 ChangYo。商业使用无需额外授权；Apache-2.0 第 6 条不授予商标许可，`Kynthos` 名称与标识不随代码授权。
+
+组件思路参考 astryx（Meta，MIT），本仓库未复制其成片代码；日后若复制具体片段，会在文件头注明 `Adapted from meta/astryx <路径> (MIT)`。
