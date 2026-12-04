@@ -1,0 +1,19 @@
+# 依赖与构建产物
+node_modules/
+site/public/
+site/.wrangler/
+.wrangler/
+dist/
+*.tsbuildinfo
+*.tgz
+
+# 参考源码与研读材料：只留本地，不提交（GOAL.md D6）
+astryx/
+research/
+
+# 环境与系统文件
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
