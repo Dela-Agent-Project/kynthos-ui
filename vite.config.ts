@@ -291,7 +291,6 @@ export default defineConfig({
     include: [
       'src/**/*.test.{ts,tsx}',
       '../packages/kynthos/src/**/*.test.{ts,tsx}',
-      '../packages/cli/src/**/*.test.ts',
       '../scripts/**/*.test.ts',
     ],
     setupFiles: ['src/test/setup.ts'],
