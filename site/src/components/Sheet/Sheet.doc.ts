@@ -1,0 +1,62 @@
+import type { ComponentDoc } from '@/docs/types';
+
+const doc: ComponentDoc = {
+  slug: 'sheet',
+  name: 'Sheet',
+  title: 'Sheet',
+  summary:
+    'A bottom sheet for one modal task, anchored to the bottom edge and centered once the viewport is wide enough. Radix owns the focus lifecycle: focus moves into the content on open, Tab and Shift+Tab stay inside, Escape or a click on the scrim closes, and closing returns focus to the trigger. SheetTitle supplies the required accessible name; SheetDescription is optional and, when omitted, no aria-describedby is written.',
+  category: 'overlays',
+  status: 'new',
+  batch: 6,
+  props: [
+    { name: 'open', type: 'boolean', defaultValue: '—', description: 'Controlled open state on Sheet (Radix Root). Pair it with onOpenChange; when controlled, the component never flips its own state, the parent does.' },
+    { name: 'defaultOpen', type: 'boolean', defaultValue: 'false', description: 'Initial state when uncontrolled. Useful for demos; product flows usually control open.' },
+    { name: 'onOpenChange', type: '(open: boolean) => void', defaultValue: '—', description: 'Called with false when Escape, a scrim pointer press, or a SheetClose asks to close. The parent decides whether to apply the request.' },
+    { name: 'modal', type: 'boolean', defaultValue: 'true', description: 'Radix modal mode: the rest of the page becomes inert and hidden from assistive technology while open. Keep it on for task sheets.' },
+    { name: 'SheetTrigger asChild', type: 'boolean', defaultValue: 'false', description: 'Merges the trigger onto a child such as Button, so a real button with its own styles and keyboard behavior opens the sheet.' },
+    { name: 'SheetContent className', type: 'string', defaultValue: '—', description: 'Appended after the surface styles with cn: fixed inset-x-0 bottom-0 mx-auto, w-full max-w-xl, max-h-dvh, flex flex-col, overflow-hidden, rounded-t-window, border-line, bg-surface, shadow-overlay, p-6. Children render in an inner overflow-y-auto region so the built-in close button stays in the corner while long content scrolls.' },
+    { name: 'SheetContent aria-describedby', type: 'string', defaultValue: '—', description: 'Optional explicit description. Pass it when the description lives outside SheetDescription or when you want a different id; it replaces the id Radix would otherwise take from SheetDescription.' },
+    { name: 'SheetContent onEscapeKeyDown', type: '(event: KeyboardEvent) => void', defaultValue: '—', description: 'Fires before Escape closes the sheet. Call event.preventDefault() to keep it open, for example while a request is in flight.' },
+    { name: 'SheetContent onOpenAutoFocus', type: '(event: Event) => void', defaultValue: '—', description: 'Fires when focus first enters Content. preventDefault() to choose the initial target yourself; by default Radix focuses the first tabbable element inside.' },
+    { name: 'SheetContent onCloseAutoFocus', type: '(event: Event) => void', defaultValue: '—', description: 'Fires when Content unmounts. By default focus returns to the element that opened the sheet (the trigger).' },
+    { name: 'SheetTitle', type: 'ReactNode', defaultValue: '—', description: 'Required accessible name. Radix copies its id into the Content aria-labelledby, so the dialog is announced by this visible title.' },
+    { name: 'SheetDescription', type: 'ReactNode', defaultValue: '—', description: 'Optional supporting text. When rendered, its id enters the Content aria-describedby and the description is read after the name. When omitted, the attribute stays absent instead of pointing at a missing node.' },
+    { name: 'SheetClose', type: 'ReactNode', defaultValue: '—', description: 'Any content that closes the sheet. Use asChild with Button for Cancel and Save; the built-in top-right close button is always rendered as well.' },
+  ],
+  states: [
+    { state: 'default', behavior: 'Closed, nothing renders and the trigger keeps its own look. Open, the scrim covers the viewport (z-scrim, bg-scrim); the surface sits on the bottom edge, horizontally centered, with w-full max-w-xl, top-only rounded-window corners, border-line, bg-surface, shadow-overlay, and p-6 text-ink. Short content hugs the bottom edge; tall content stops at max-h-dvh and scrolls inside an inner overflow-y-auto region, while the built-in close button stays fixed in the top-right corner. At 375px the surface is full width; at 1120px it stays centered at its 576px maximum.' },
+    { state: 'hover', behavior: 'Only the built-in close button reacts: hover:bg-hover and text-ink replace text-ink-2. The surface itself does not change on hover.' },
+    { state: 'active', behavior: 'Not applicable: the sheet surface has no pressed style. Buttons inside keep their own active feedback, and the built-in close button follows the same no-pressed-style rule as the Dialog close.' },
+    { state: 'focus-visible', behavior: 'On open, focus enters the sheet. Fine pointers move it to the first tabbable element (the close button when nothing else is focusable before it); touch input keeps it on the sheet container so the on-screen keyboard does not open unprompted. The built-in close shows a 2px accent outline with a 2px offset; controls inside show their own focus rings. Tab and Shift+Tab cycle inside while open.' },
+    { state: 'disabled', behavior: 'Not applicable: a sheet is never disabled. To block dismissal, ignore onOpenChange or prevent Escape with onEscapeKeyDown; there is no disabled prop.' },
+    { state: 'loading', behavior: 'Not applicable: Sheet owns no async work. Render a busy Button or a role=status line inside Content; the sheet stays open until the caller closes it.' },
+    { state: 'readonly', behavior: 'Not applicable: Sheet edits nothing; read-only fields inside are the fields’ responsibility.' },
+    { state: 'error', behavior: 'Not applicable: validation belongs to the fields inside Content, not to the sheet.' },
+    { state: 'empty', behavior: 'Not applicable: an empty sheet is a content problem; Content still renders the built-in close, and SheetTitle is still required for the accessible name.' },
+    { state: 'prefers-reduced-motion', behavior: 'Sheet adds no entrance or exit animation, so the scrim and surface appear and disappear at once and focus moves happen without motion. The built-in close button still has its 150ms color transition; the global reduced-motion rule shortens that to 0.01ms, so the close control changes state immediately too.' },
+    { state: 'Keyboard', behavior: 'Escape requests close (cancellable via onEscapeKeyDown); Tab and Shift+Tab cycle within Content; on close focus returns to the trigger; Enter and Space activate focused buttons and SheetClose inside. Text fields inside keep their native editing keys.' },
+  ],
+  a11y: [
+    { criterion: 'Dialog name (WCAG 4.1.2)', implementation: 'SheetTitle is required: Radix copies its id into the Content aria-labelledby so the name is the visible title. The test asserts aria-labelledby equals the title id.' },
+    { criterion: 'Optional description (WCAG 1.3.1)', implementation: 'When SheetDescription is rendered, its id is wired into the Content aria-describedby. When it is omitted, this Radix version writes no aria-describedby at all, so there is no dangling reference and no development warning; the test asserts the attribute is absent and that no Missing Description warning fires.' },
+    { criterion: 'Focus containment (WCAG 2.1.2)', implementation: 'Radix FocusScope traps Tab and Shift+Tab inside Content while open, so keyboard focus cannot reach the page behind the sheet. The test tabs forward and backward and asserts focus stays inside.' },
+    { criterion: 'Focus entry', implementation: 'Opening moves focus into the sheet. Fine pointers land on the first tabbable element, so a leading field receives focus; coarse pointers focus the sheet container itself, avoiding an unprompted keyboard. onOpenAutoFocus can replace either choice.' },
+    { criterion: 'Focus return (WCAG 2.4.3)', implementation: 'On close, focus returns to the still-connected trigger. The test closes with Escape and asserts the trigger has focus again.' },
+    { criterion: 'Escape close (WCAG 2.1.1)', implementation: 'Radix closes on Escape; onEscapeKeyDown can preventDefault to block it. The scrim also dismisses on a pointer press, so a pointer-only user has the same exit.' },
+    { criterion: 'Close button name (WCAG 4.1.2)', implementation: 'The built-in close is an icon-only button with aria-label="Close"; the X icon is aria-hidden so the accessible name stays clean. SheetClose passes the same name through when composed with a Button.' },
+    { criterion: 'Contrast (WCAG 1.4.3)', implementation: 'Title and body text use ink on surface, and the close icon uses ink-2 (ink on hover), the standard text pairing in the token vocabulary. The exact ratios are not asserted in this document. The line border and shadow-overlay separate the surface from the scrim without relying on text color.' },
+    { criterion: 'Modal semantics (WCAG 4.1.2)', implementation: 'SheetContent sets aria-modal="true" alongside Radix role="dialog"; Radix also calls hideOthers, so everything outside the content is aria-hidden while open, and the focus trap plus the scrim make the rest of the page inert.' },
+    { criterion: 'Reflow (WCAG 1.4.10)', implementation: 'At 375px the surface spans the viewport width; at 1120px it is capped at 576px and centered. Tall content scrolls inside max-h-dvh instead of pushing the surface past the viewport, so no horizontal scrolling is introduced.' },
+  ],
+  theming: [
+    { hook: '.kynthos-sheet', description: 'Stable root class on the bottom surface; themes can adjust width, padding, height cap, or background in one place.' },
+    { hook: '.kynthos-sheet-close', description: 'Stable class on the built-in icon-only close button.' },
+    { hook: 'data-slot="sheet-overlay" / "sheet-content"', description: 'Structural markers for the scrim and the bottom surface.' },
+    { hook: 'data-slot="sheet-trigger" / "sheet-close" / "sheet-title" / "sheet-description"', description: 'Structural markers for the trigger, close parts, and text parts, including a SheetClose used inside Content.' },
+    { hook: 'data-state', description: 'Set by Radix to open or closed on the content and trigger; use it for theme-level state styling instead of arbitrary variants.' },
+  ],
+  related: ['Dialog', 'Popover', 'Button'],
+};
+
+export default doc;

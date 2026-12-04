@@ -1,0 +1,63 @@
+import type { ComponentDoc } from '@/docs/types';
+
+const doc: ComponentDoc = {
+  slug: 'textarea',
+  name: 'Textarea',
+  title: 'Textarea',
+  summary:
+    'Multi-line text input. Shares the outline/ghost variants and sm/md/lg size steps with Input; size sets padding, type size, and a minimum height, while the native rows attribute and the vertical resize grip shape the actual height. The error state is driven by aria-invalid, and labels, hints, and error text belong to Field.',
+  category: 'forms',
+  status: 'new',
+  batch: 5,
+  props: [
+    { name: 'variant', type: "'outline' | 'ghost'", defaultValue: "'outline'", description: 'Visual variant. outline is a field surface with a control border; ghost drops the border and reveals a surface on hover. Same vocabulary as Input and Button.' },
+    { name: 'size', type: "'sm' | 'md' | 'lg'", defaultValue: "'md'", description: 'Size step: padding, type size, and minimum height move together (sm 80px / md 96px / lg 112px). Unlike Input, there is no fixed height: the control grows with rows and content. lg uses the larger rounded-card radius.' },
+    { name: 'rows', type: 'number', defaultValue: 'Native default', description: 'Native rows attribute: the number of visible lines at first render. The rendered height is the larger of rows and the size minimum height. The user may drag the control taller.' },
+    { name: 'placeholder', type: 'string', defaultValue: '—', description: 'Empty-state hint in ink-3. It does not replace a label: provide an accessible name with aria-label, label, or Field.' },
+    { name: 'value', type: 'string', defaultValue: '—', description: 'Controlled value, passed straight to the native textarea; no extra state wrapper. Always pair it with onChange.' },
+    { name: 'defaultValue', type: 'string', defaultValue: '—', description: 'Uncontrolled initial value, passed straight to the native textarea.' },
+    { name: 'onChange', type: 'ChangeEventHandler<HTMLTextAreaElement>', defaultValue: '—', description: 'Native change handler, passed through unchanged.' },
+    { name: 'disabled', type: 'boolean', defaultValue: 'false', description: 'Native disabled. opacity-50, cursor-not-allowed, no editing, removed from the Tab order, and not submitted with the form.' },
+    { name: 'readOnly', type: 'boolean', defaultValue: 'false', description: 'Native read-only. Keeps full opacity, switches to an inset surface, and the value stays focusable, selectable, copyable, and submittable.' },
+    { name: 'required', type: 'boolean', defaultValue: 'false', description: 'Native required, passed through: the browser blocks submission while the value is empty. Field required is separate—it adds aria-required and a visible asterisk without setting the native attribute.' },
+    { name: 'aria-invalid', type: 'boolean | "false" | "true" | "grammar" | "spelling"', defaultValue: '—', description: 'Error semantics. When true, the border becomes danger-ink and gains shadow-invalid; color alone is not enough—render error text too (usually via Field).' },
+    { name: 'aria-describedby', type: 'string', defaultValue: '—', description: 'IDs that connect hints and errors. Field merges and injects them automatically.' },
+    { name: 'maxLength', type: 'number', defaultValue: '—', description: 'Native maxlength, passed through: the browser stops typing at the limit. This component adds no character counter.' },
+    { name: 'className', type: 'string', defaultValue: '—', description: 'Appended to the root class list with cn, after component styles. Use it to change resize direction (resize-none), add wrap-anywhere for long unbroken strings, or constrain width.' },
+    { name: 'name / id / autoComplete / spellCheck', type: 'Native textarea attributes', defaultValue: '—', description: 'All other native textarea attributes (including ref) pass through unchanged. Field supplies id, aria-labelledby, aria-describedby, aria-invalid, and aria-required when the control is composed with it.' },
+  ],
+  states: [
+    { state: 'default', behavior: 'outline: bg-field with a line-control border; ghost: transparent surface and border. The size step supplies padding, type size, and the minimum height; placeholder uses ink-3. The native vertical resize grip is available.' },
+    { state: 'hover', behavior: 'outline strengthens the border from line-control to ink-3 (darker in light, lighter in dark); ghost only changes to the hover surface with no border; a disabled control does not respond to hover.' },
+    { state: 'active', behavior: 'Not applicable: the native caret, text selection, and resize grip provide the feedback; there is no extra pressed style.' },
+    { state: 'focus-visible', behavior: 'Keyboard focus shows a 2px accent outline with a 2px offset; pointer clicks do not. The caret, selection, and text-editing keys remain available.' },
+    { state: 'disabled', behavior: 'Native disabled: opacity-50, cursor-not-allowed, no editing, removed from the Tab order, and excluded from form submission.' },
+    { state: 'loading', behavior: 'Not applicable: Textarea does not own async work. A wrapper provides the busy state (aria-busy and a status indicator) without conflating busy with disabled.' },
+    { state: 'readonly', behavior: 'Native readOnly: full opacity, inset surface, focusable, selectable, and still submitted with the form.' },
+    { state: 'error', behavior: 'When aria-invalid=true, the border uses danger-ink with shadow-invalid; hover keeps the error border. Field supplies the error text with role=alert and adds it to aria-describedby.' },
+    { state: 'empty', behavior: 'Not applicable: placeholder covers the empty value; there is no separate empty structure.' },
+    { state: 'prefers-reduced-motion', behavior: 'Global fallback: the base layer drops transition duration to 0.01ms, so color changes are instant.' },
+    { state: 'Keyboard', behavior: 'Native textarea: Enter inserts a line break, Tab moves focus out, Shift+Tab moves back, and caret movement, selection, undo, and IME input come from the browser. The resize grip is pointer-only.' },
+  ],
+  a11y: [
+    { criterion: 'Accessible name', implementation: 'The component does not invent a label: supply one via aria-label, an external label htmlFor, or Field label.' },
+    { criterion: 'Error semantics (WCAG 3.3.1)', implementation: 'Native aria-invalid is passed through; styles add border and shadow only when aria-invalid=true, never relying on color alone; Field provides error text with role=alert.' },
+    { criterion: 'Required semantics (WCAG 3.3.2)', implementation: 'Native required is passed through, so the browser exposes the required state and blocks empty submission. Field required adds aria-required and an aria-hidden asterisk for compositions that must not use the native attribute.' },
+    { criterion: 'Disabled semantics', implementation: 'Uses the native disabled attribute; the control leaves the Tab order, rejects edits, and is not submitted.' },
+    { criterion: 'Read-only semantics', implementation: 'Uses native readOnly; the value stays readable, selectable, copyable, and submittable.' },
+    { criterion: 'Contrast (WCAG 1.4.3)', implementation: 'Body text uses ink and placeholders use ink-3; both were corrected to 4.5:1 at the token layer.' },
+    { criterion: 'Visible focus (WCAG 2.4.7)', implementation: 'focus-visible uses a 2px accent outline with a 2px offset, not a color change alone.' },
+    { criterion: 'Keyboard operable (WCAG 2.1.1)', implementation: 'A native textarea; Tab order and all text-editing keys come from the browser.' },
+    { criterion: 'Reflow of long content (WCAG 1.4.10)', implementation: 'The control fills its container width and wraps at whitespace. Very long unbroken strings such as URLs need the wrap-anywhere utility through className so the text does not force horizontal scrolling. The default resize direction is vertical, so widening the control cannot break the layout.' },
+  ],
+  theming: [
+    { hook: '.kynthos-textarea', description: 'Stable root class; themes can target the component as a whole.' },
+    { hook: 'data-variant', description: 'Reflects variant, e.g. [data-variant="ghost"].' },
+    { hook: 'data-size', description: 'Reflects size for per-size padding, type, and minimum-height adjustments.' },
+    { hook: '[aria-invalid="true"]', description: 'Error hook driven by the native aria-invalid attribute.' },
+    { hook: 'data-slot="textarea"', description: 'Structural slot marker for themes and tests.' },
+  ],
+  related: ['Input', 'Field'],
+};
+
+export default doc;

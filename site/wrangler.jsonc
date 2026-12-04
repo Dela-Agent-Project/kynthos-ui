@@ -1,0 +1,17 @@
+// Dela UI 文档站的部署配置：Workers 静态资产，自定义域 ui.changyo.me。
+// 部署：cd site && wrangler deploy
+{
+  "name": "dela-ui",
+  "compatibility_date": "2026-11-30",
+  "assets": {
+    "directory": "./public",
+    // SPA：/components/button 这类前端路由回落到 index.html
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [
+    {
+      "pattern": "ui.changyo.me",
+      "custom_domain": true
+    }
+  ]
+}

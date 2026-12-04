@@ -1,0 +1,106 @@
+/* Kynthos 文档站的样式入口。
+   库样式（token、reset、base、Tailwind 桥接、工具类）全部来自
+   @kynthos/ui/kynthos.css，站点不再维护第二份。
+
+   @source 让 Tailwind 扫描包内组件源码：库的类名在 packages/kynthos/src
+   里，不在 site 目录下。站点自己的页面仍由自动扫描覆盖。 */
+@import "@kynthos/ui/kynthos.css";
+@source "../../../packages/kynthos/src";
+
+/* 组件预览的点阵画布：参考站的点阵质感。颜色只消费 token，
+   明暗与品牌随所在作用域自动解析，不引入第二套色值。 */
+.kynthos-demo-canvas {
+  background-image: radial-gradient(var(--kynthos-line) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* 移动端组件导航：横屏或软键盘把视口压矮时，面板不能固定 384px 把关闭入口
+   推到屏幕外。11rem 预留页头 56px、页面顶部间距 20px、summary 48px 与余量；
+   列表在面板内部独立滚动。 */
+.kynthos-site-mobile-nav {
+  max-height: min(24rem, calc(100dvh - 11rem));
+}
+
+/* viewport-fit=cover 后内容会进入刘海/Home Indicator 区域；这里只给站点页头、
+   页脚和库里的全高浮层补安全区，不改普通页面流的留白。 */
+.kynthos-site-header-inner {
+  padding-top: calc(0.5rem + env(safe-area-inset-top, 0px));
+}
+
+@media (min-width: 64rem) {
+  .kynthos-site-header-inner {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+}
+
+.kynthos-site-footer {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.kynthos-mobile-nav-header {
+  padding-top: calc(0.75rem + env(safe-area-inset-top, 0px));
+}
+
+.kynthos-sheet {
+  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+.kynthos-mobile-nav-content {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.kynthos-toast-viewport {
+  padding-top: calc(1rem + env(safe-area-inset-top, 0px));
+}
+
+/* 示例源码块：shiki 双主题输出（defaultColor: false，只给 --shiki-light / --shiki-dark）。
+   背景与滚动容器都交给站点 token，不引入第二套色值；shiki 自带 tabindex，
+   滚动区域本身可聚焦。折叠态限高，展开后放开。 */
+.kynthos-demo-code .shiki {
+  margin: 0;
+  max-height: 24rem;
+  overflow: auto;
+  padding: 1rem;
+  background-color: transparent;
+  font-family: inherit;
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+/* 颜色走 light-dark()：跟着 color-scheme 解析，也就是最近的 data-kynthos-theme
+   作用域，嵌套在暗色页面里的亮色预览帧不会串色。字体样式两套主题逐条一致，
+   不需要分主题，直接取 light 变量；变量缺省时退回 inherit。 */
+.kynthos-demo-code .shiki,
+.kynthos-demo-code .shiki span {
+  color: light-dark(var(--shiki-light), var(--shiki-dark));
+  font-style: var(--shiki-light-font-style, inherit);
+  font-weight: var(--shiki-light-font-weight, inherit);
+  text-decoration: var(--shiki-light-text-decoration, none);
+}
+
+.kynthos-demo-code[data-expanded='true'] .shiki {
+  max-height: none;
+}
+
+/* 示例源码带行号：shiki 每行一个 .line，用计数器生成；伪元素内容不进 innerText，
+   也不参与选中复制，复制按钮拿到的仍是纯源码。min-width 而不是 width：
+   最长的示例有 197 行，三位数行号要能把栏撑宽，而不是压到代码上。 */
+.kynthos-demo-code .shiki code {
+  counter-reset: kynthos-demo-line;
+}
+
+.kynthos-demo-code .shiki .line::before {
+  counter-increment: kynthos-demo-line;
+  content: counter(kynthos-demo-line);
+  display: inline-block;
+  min-width: 2ch;
+  margin-inline-end: 1rem;
+  text-align: end;
+  color: var(--kynthos-ink-3);
+  user-select: none;
+}
+
+/* 静态代码块（CodeSample）与示例源码共用同一套 shiki 表面，但不设折叠高度。 */
+.kynthos-code-sample .shiki {
+  max-height: none;
+}

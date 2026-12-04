@@ -1,0 +1,63 @@
+import type { ComponentDoc } from '@/docs/types';
+
+const doc: ComponentDoc = {
+  slug: 'collapsible',
+  name: 'Collapsible',
+  title: 'Collapsible',
+  summary:
+    'A disclosure that shows and hides one content region from an always-visible trigger. The default trigger is a native button; the chevron turns, the region expands with a token-timed grid transition, and Enter or Space toggles it from the keyboard.',
+  category: 'layout',
+  status: 'new',
+  batch: 5,
+  props: [
+    { name: 'open', type: 'boolean', defaultValue: '—', description: 'Root: controlled open state. Pair it with onOpenChange; leave it undefined for uncontrolled use.' },
+    { name: 'defaultOpen', type: 'boolean', defaultValue: 'false', description: 'Root: initial open state when uncontrolled. Ignored once open is provided.' },
+    { name: 'onOpenChange', type: '(open: boolean) => void', defaultValue: '—', description: 'Root: fires when the trigger asks to toggle. In controlled mode the caller decides whether the state actually changes, so the content follows open, not the click.' },
+    { name: 'disabled', type: 'boolean', defaultValue: 'false', description: 'Root: the trigger renders with the native disabled attribute, cannot toggle, and leaves the tab order. The content keeps whatever open state it had; disabling never collapses an open region. No click or onOpenChange fires.' },
+    { name: 'className', type: 'string', defaultValue: '—', description: 'Root: appended to the root div with cn; use it for outer width or spacing.' },
+    { name: 'children (Trigger)', type: 'React.ReactNode', defaultValue: '—', description: 'Trigger: the label. Keep it to phrasing content (text and inline elements) and place a heading around the trigger, not inside the button. The row adds the chevron and keeps the label on one line with min-w-0 flex-1, so long text wraps inside the button instead of pushing the chevron out.' },
+    { name: 'asChild (Trigger)', type: 'boolean', defaultValue: 'false', description: 'Trigger: merge aria-expanded, aria-controls, the click handler, and the disabled state onto one child element instead of rendering the built-in row. The label wrapper and chevron are skipped, so the caller owns the full visual; className merges onto the child.' },
+    { name: 'className (Trigger)', type: 'string', defaultValue: '—', description: 'Trigger: appended to the trigger row with cn, after the default row styles. With asChild it merges onto the child element instead.' },
+    { name: 'children (Content)', type: 'React.ReactNode', defaultValue: '—', description: 'Content: the region shown while open. It is mounted on open, kept through the closing transition, then removed, so collapsed controls stay out of forms and the tab order.' },
+    { name: 'className (Content)', type: 'string', defaultValue: '—', description: 'Content: appended to the inner content box (padding, grid, gaps, text styles), not to the animation container. Defaults give the box pt-2, text-sm, and text-ink-2.' },
+  ],
+  states: [
+    { state: 'default', behavior: 'Closed: the trigger has aria-expanded=false and no aria-controls; the content region is data-state=closed, inert, aria-hidden, and its grid row is 0fr. Open: aria-expanded=true, aria-controls points at the content id from Radix, the row animates to 1fr, and the content box shows with pt-2, text-sm, and text-ink-2. After the closing transition the content children are unmounted, leaving an empty zero-height region.' },
+    { state: 'hover', behavior: 'The trigger row takes bg-hover across its full width; the chevron keeps its --kynthos-ink-3 color. A disabled trigger has no hover change. The content region has no hover style of its own; controls inside use their own.' },
+    { state: 'active', behavior: 'While pressed, the enabled trigger row takes the stronger bg-hover-strong fill. The chevron does not scale or move until the state actually changes.' },
+    { state: 'focus-visible', behavior: 'Keyboard focus draws the shared 2px accent outline with a 2px offset, so the ring sits outside the trigger row and can extend past a card edge. Pointer clicks keep the browser default (no focus ring).' },
+    { state: 'disabled', behavior: 'The native disabled attribute removes the trigger from the tab order and blocks click, Enter, and Space. The row drops to 50% opacity with a not-allowed cursor. The content stays in its current state: a disabled item that was open remains open and readable, and onOpenChange never fires from the trigger.' },
+    { state: 'loading', behavior: 'Not applicable: the collapsible has no busy state. Put a role=status message or a Button with isLoading inside the content, and let that control own aria-busy.' },
+    { state: 'readonly', behavior: 'Not applicable: a disclosure has no read-only mode. Read-only belongs to the controls inside the content.' },
+    { state: 'error', behavior: 'Not applicable at the container level. Put Field and the invalid control inside the content so the error text and aria-invalid stay attached to the field.' },
+    { state: 'empty', behavior: 'An open region with no children has zero height; the trigger still reports aria-expanded=true. Avoid empty regions: either omit the collapsible or give the content a placeholder so the expanded state is visible.' },
+    { state: 'prefers-reduced-motion', behavior: 'The grid transition and the chevron rotation are removed (motion-reduce:transition-none). The component also skips the closing wait through matchMedia, so content mounts and unmounts immediately; the region appears and disappears without motion.' },
+    { state: 'Keyboard', behavior: 'Enter or Space on the focused trigger toggles. Tab reaches the trigger, and while open the next Tab moves into the content controls in DOM order; there is no focus trap and no Escape or arrow-key handling. If focus is inside the content when it closes, focus returns to the trigger.' },
+  ],
+  a11y: [
+    { criterion: 'Disclosure semantics (WCAG 4.1.2)', implementation: 'The trigger is a native button with aria-expanded set by Radix. aria-controls exists only while open and points at the content region id, so a closed trigger references nothing.' },
+    { criterion: 'Keyboard operable (WCAG 2.1.1)', implementation: 'A native button activates with Enter on keydown and Space on keyup; no pointer-only affordance is involved. Tab order follows the DOM: trigger first, then the content controls when it is open.' },
+    { criterion: 'Focus visible (WCAG 2.4.7)', implementation: 'The trigger shows a 2px accent outline with a 2px offset on :focus-visible. Focus moving into the content shows each control’s own ring.' },
+    { criterion: 'Focus return (WCAG 2.4.3)', implementation: 'When open changes to false while focus is inside the content, the component moves focus to the trigger before the content is removed. Closing by clicking the trigger already has focus on the trigger.' },
+    { criterion: 'Hidden content (WCAG 1.3.1 / 4.1.2)', implementation: 'While closed, the content region carries inert and aria-hidden, so pointer events, tab focus, and assistive technology all skip it. After the closing transition the children are unmounted, so no collapsed form control remains in the form.' },
+    { criterion: 'Decorative indicator', implementation: 'The chevron is an aria-hidden SVG inside the trigger; the accessible name comes from the label text, not from the icon. An icon-only trigger must still pass aria-label.' },
+    { criterion: 'Name and role (WCAG 4.1.2)', implementation: 'The built-in trigger exposes role=button and its label as the accessible name. With asChild, the child keeps its own role and name while receiving aria-expanded and aria-controls.' },
+    { criterion: 'Touch target (WCAG 2.5.8)', implementation: 'The trigger is a full-width row with px-3 py-2 around a text-sm label, roughly 38px tall; the whole row, not only the text, is the target.' },
+    { criterion: 'Contrast (WCAG 1.4.3 / 1.4.11)', implementation: 'The label uses --kynthos-ink on the page and on --kynthos-hover, both above 4.5:1 at the token layer. The chevron uses --kynthos-ink-3, which is also sufficient for a non-text indicator. Disabled rows are exempt from contrast minimums at 50% opacity.' },
+  ],
+  theming: [
+    { hook: '.kynthos-collapsible', description: 'Stable class on the Radix root, which also carries data-state (open/closed) and data-disabled; themes can size or space the whole disclosure here.' },
+    { hook: '.kynthos-collapsible-trigger', description: 'Stable class on the button row, with data-state and data-disabled from Radix. Theme hover, active, and disabled paint here without touching the content.' },
+    { hook: '.kynthos-collapsible-chevron', description: 'Stable class on the decorative chevron. Rotation is driven by the trigger’s aria-expanded via group-aria-expanded, not by a second open-state prop.' },
+    { hook: '.kynthos-collapsible-content', description: 'Stable class on the region that owns id, data-state, inert, and aria-hidden. It does not animate: Radix temporarily writes transition-duration: 0s on this node while it measures the content, so the grid lives one level inside.' },
+    { hook: '.kynthos-collapsible-content-grid', description: 'Stable class on the element that owns the grid-template-rows transition. Theme animation overrides belong here, not on the outer content region or the padding box.' },
+    { hook: 'data-slot markers', description: 'collapsible, collapsible-trigger, collapsible-trigger-label, collapsible-chevron, collapsible-content, collapsible-content-grid, and collapsible-content-body give themes and tests stable structural hooks.' },
+    { hook: '--kynthos-duration-slow / --kynthos-ease-out-strong', description: 'The content expansion runs 200ms with the strong ease-out curve, consumed through the Tailwind bridge. A theme retunes the two duration tokens instead of replacing the transition.' },
+    { hook: '--kynthos-duration-base / --kynthos-ease-out-strong', description: 'The chevron turn runs 150ms with the same curve, so it lands slightly before the region finishes expanding.' },
+    { hook: 'outline-accent (--kynthos-accent-ink)', description: 'The keyboard focus ring uses the shared accent outline token at 2px width and 2px offset, the same ring as Button, Input, and the menu items.' },
+    { hook: 'k:motion-reduce:transition-none', description: 'Under prefers-reduced-motion both the grid transition and the chevron rotation are removed; the component also skips the closing wait, so content switches immediately.' },
+  ],
+  related: ['Card'],
+};
+
+export default doc;
