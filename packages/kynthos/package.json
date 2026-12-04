@@ -1,0 +1,572 @@
+{
+  "name": "@kynthos/ui",
+  "version": "0.6.0",
+  "description": "Kynthos design system — React 19 components, tokens, and themes.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./Alert": {
+      "types": "./dist/Alert.d.ts",
+      "import": "./dist/Alert.js",
+      "default": "./dist/Alert.js"
+    },
+    "./Badge": {
+      "types": "./dist/Badge.d.ts",
+      "import": "./dist/Badge.js",
+      "default": "./dist/Badge.js"
+    },
+    "./Button": {
+      "types": "./dist/Button.d.ts",
+      "import": "./dist/Button.js",
+      "default": "./dist/Button.js"
+    },
+    "./Calendar": {
+      "types": "./dist/Calendar.d.ts",
+      "import": "./dist/Calendar.js",
+      "default": "./dist/Calendar.js"
+    },
+    "./Card": {
+      "types": "./dist/Card.d.ts",
+      "import": "./dist/Card.js",
+      "default": "./dist/Card.js"
+    },
+    "./Checkbox": {
+      "types": "./dist/Checkbox.d.ts",
+      "import": "./dist/Checkbox.js",
+      "default": "./dist/Checkbox.js"
+    },
+    "./Collapsible": {
+      "types": "./dist/Collapsible.d.ts",
+      "import": "./dist/Collapsible.js",
+      "default": "./dist/Collapsible.js"
+    },
+    "./ContextMenu": {
+      "types": "./dist/ContextMenu.d.ts",
+      "import": "./dist/ContextMenu.js",
+      "default": "./dist/ContextMenu.js"
+    },
+    "./DatePicker": {
+      "types": "./dist/DatePicker.d.ts",
+      "import": "./dist/DatePicker.js",
+      "default": "./dist/DatePicker.js"
+    },
+    "./Dialog": {
+      "types": "./dist/Dialog.d.ts",
+      "import": "./dist/Dialog.js",
+      "default": "./dist/Dialog.js"
+    },
+    "./DropdownMenu": {
+      "types": "./dist/DropdownMenu.d.ts",
+      "import": "./dist/DropdownMenu.js",
+      "default": "./dist/DropdownMenu.js"
+    },
+    "./EmptyState": {
+      "types": "./dist/EmptyState.d.ts",
+      "import": "./dist/EmptyState.js",
+      "default": "./dist/EmptyState.js"
+    },
+    "./ErrorText": {
+      "types": "./dist/ErrorText.d.ts",
+      "import": "./dist/ErrorText.js",
+      "default": "./dist/ErrorText.js"
+    },
+    "./Field": {
+      "types": "./dist/Field.d.ts",
+      "import": "./dist/Field.js",
+      "default": "./dist/Field.js"
+    },
+    "./FileIcon": {
+      "types": "./dist/FileIcon.d.ts",
+      "import": "./dist/FileIcon.js",
+      "default": "./dist/FileIcon.js"
+    },
+    "./HoverCard": {
+      "types": "./dist/HoverCard.d.ts",
+      "import": "./dist/HoverCard.js",
+      "default": "./dist/HoverCard.js"
+    },
+    "./InlineButton": {
+      "types": "./dist/InlineButton.d.ts",
+      "import": "./dist/InlineButton.js",
+      "default": "./dist/InlineButton.js"
+    },
+    "./Input": {
+      "types": "./dist/Input.d.ts",
+      "import": "./dist/Input.js",
+      "default": "./dist/Input.js"
+    },
+    "./Kbd": {
+      "types": "./dist/Kbd.d.ts",
+      "import": "./dist/Kbd.js",
+      "default": "./dist/Kbd.js"
+    },
+    "./Lightbox": {
+      "types": "./dist/Lightbox.d.ts",
+      "import": "./dist/Lightbox.js",
+      "default": "./dist/Lightbox.js"
+    },
+    "./PanelHeader": {
+      "types": "./dist/PanelHeader.d.ts",
+      "import": "./dist/PanelHeader.js",
+      "default": "./dist/PanelHeader.js"
+    },
+    "./PanelToggle": {
+      "types": "./dist/PanelToggle.d.ts",
+      "import": "./dist/PanelToggle.js",
+      "default": "./dist/PanelToggle.js"
+    },
+    "./Popover": {
+      "types": "./dist/Popover.d.ts",
+      "import": "./dist/Popover.js",
+      "default": "./dist/Popover.js"
+    },
+    "./ProgressBar": {
+      "types": "./dist/ProgressBar.d.ts",
+      "import": "./dist/ProgressBar.js",
+      "default": "./dist/ProgressBar.js"
+    },
+    "./ProgressRing": {
+      "types": "./dist/ProgressRing.d.ts",
+      "import": "./dist/ProgressRing.js",
+      "default": "./dist/ProgressRing.js"
+    },
+    "./RadioGroup": {
+      "types": "./dist/RadioGroup.d.ts",
+      "import": "./dist/RadioGroup.js",
+      "default": "./dist/RadioGroup.js"
+    },
+    "./Resizable": {
+      "types": "./dist/Resizable.d.ts",
+      "import": "./dist/Resizable.js",
+      "default": "./dist/Resizable.js"
+    },
+    "./SearchInput": {
+      "types": "./dist/SearchInput.d.ts",
+      "import": "./dist/SearchInput.js",
+      "default": "./dist/SearchInput.js"
+    },
+    "./SegmentedControl": {
+      "types": "./dist/SegmentedControl.d.ts",
+      "import": "./dist/SegmentedControl.js",
+      "default": "./dist/SegmentedControl.js"
+    },
+    "./Select": {
+      "types": "./dist/Select.d.ts",
+      "import": "./dist/Select.js",
+      "default": "./dist/Select.js"
+    },
+    "./Sheet": {
+      "types": "./dist/Sheet.d.ts",
+      "import": "./dist/Sheet.js",
+      "default": "./dist/Sheet.js"
+    },
+    "./Skeleton": {
+      "types": "./dist/Skeleton.d.ts",
+      "import": "./dist/Skeleton.js",
+      "default": "./dist/Skeleton.js"
+    },
+    "./Slider": {
+      "types": "./dist/Slider.d.ts",
+      "import": "./dist/Slider.js",
+      "default": "./dist/Slider.js"
+    },
+    "./Spinner": {
+      "types": "./dist/Spinner.d.ts",
+      "import": "./dist/Spinner.js",
+      "default": "./dist/Spinner.js"
+    },
+    "./SplitButton": {
+      "types": "./dist/SplitButton.d.ts",
+      "import": "./dist/SplitButton.js",
+      "default": "./dist/SplitButton.js"
+    },
+    "./Stepper": {
+      "types": "./dist/Stepper.d.ts",
+      "import": "./dist/Stepper.js",
+      "default": "./dist/Stepper.js"
+    },
+    "./Switch": {
+      "types": "./dist/Switch.d.ts",
+      "import": "./dist/Switch.js",
+      "default": "./dist/Switch.js"
+    },
+    "./Textarea": {
+      "types": "./dist/Textarea.d.ts",
+      "import": "./dist/Textarea.js",
+      "default": "./dist/Textarea.js"
+    },
+    "./TimePicker": {
+      "types": "./dist/TimePicker.d.ts",
+      "import": "./dist/TimePicker.js",
+      "default": "./dist/TimePicker.js"
+    },
+    "./Toast": {
+      "types": "./dist/Toast.d.ts",
+      "import": "./dist/Toast.js",
+      "default": "./dist/Toast.js"
+    },
+    "./Tooltip": {
+      "types": "./dist/Tooltip.d.ts",
+      "import": "./dist/Tooltip.js",
+      "default": "./dist/Tooltip.js"
+    },
+    "./Stack": {
+      "types": "./dist/Stack.d.ts",
+      "import": "./dist/Stack.js",
+      "default": "./dist/Stack.js"
+    },
+    "./Grid": {
+      "types": "./dist/Grid.d.ts",
+      "import": "./dist/Grid.js",
+      "default": "./dist/Grid.js"
+    },
+    "./Icon": {
+      "types": "./dist/Icon.d.ts",
+      "import": "./dist/Icon.js",
+      "default": "./dist/Icon.js"
+    },
+    "./Divider": {
+      "types": "./dist/Divider.d.ts",
+      "import": "./dist/Divider.js",
+      "default": "./dist/Divider.js"
+    },
+    "./VisuallyHidden": {
+      "types": "./dist/VisuallyHidden.d.ts",
+      "import": "./dist/VisuallyHidden.js",
+      "default": "./dist/VisuallyHidden.js"
+    },
+    "./Link": {
+      "types": "./dist/Link.d.ts",
+      "import": "./dist/Link.js",
+      "default": "./dist/Link.js"
+    },
+    "./Text": {
+      "types": "./dist/Text.d.ts",
+      "import": "./dist/Text.js",
+      "default": "./dist/Text.js"
+    },
+    "./Heading": {
+      "types": "./dist/Heading.d.ts",
+      "import": "./dist/Heading.js",
+      "default": "./dist/Heading.js"
+    },
+    "./NumberInput": {
+      "types": "./dist/NumberInput.d.ts",
+      "import": "./dist/NumberInput.js",
+      "default": "./dist/NumberInput.js"
+    },
+    "./FileInput": {
+      "types": "./dist/FileInput.d.ts",
+      "import": "./dist/FileInput.js",
+      "default": "./dist/FileInput.js"
+    },
+    "./Tokenizer": {
+      "types": "./dist/Tokenizer.d.ts",
+      "import": "./dist/Tokenizer.js",
+      "default": "./dist/Tokenizer.js"
+    },
+    "./FormLayout": {
+      "types": "./dist/FormLayout.d.ts",
+      "import": "./dist/FormLayout.js",
+      "default": "./dist/FormLayout.js"
+    },
+    "./kynthos.css": {
+      "types": "./dist/kynthos.d.css.ts",
+      "default": "./dist/kynthos.css"
+    },
+    "./package.json": "./package.json",
+    "./InputGroup": {
+      "types": "./dist/InputGroup.d.ts",
+      "import": "./dist/InputGroup.js",
+      "default": "./dist/InputGroup.js"
+    },
+    "./Typeahead": {
+      "types": "./dist/Typeahead.d.ts",
+      "import": "./dist/Typeahead.js",
+      "default": "./dist/Typeahead.js"
+    },
+    "./DateRangeInput": {
+      "types": "./dist/DateRangeInput.d.ts",
+      "import": "./dist/DateRangeInput.js",
+      "default": "./dist/DateRangeInput.js"
+    },
+    "./DateTimeInput": {
+      "types": "./dist/DateTimeInput.d.ts",
+      "import": "./dist/DateTimeInput.js",
+      "default": "./dist/DateTimeInput.js"
+    },
+    "./Tabs": {
+      "types": "./dist/Tabs.d.ts",
+      "import": "./dist/Tabs.js",
+      "default": "./dist/Tabs.js"
+    },
+    "./Breadcrumbs": {
+      "types": "./dist/Breadcrumbs.d.ts",
+      "import": "./dist/Breadcrumbs.js",
+      "default": "./dist/Breadcrumbs.js"
+    },
+    "./Pagination": {
+      "types": "./dist/Pagination.d.ts",
+      "import": "./dist/Pagination.js",
+      "default": "./dist/Pagination.js"
+    },
+    "./AlertDialog": {
+      "types": "./dist/AlertDialog.d.ts",
+      "import": "./dist/AlertDialog.js",
+      "default": "./dist/AlertDialog.js"
+    },
+    "./MultiSelector": {
+      "types": "./dist/MultiSelector.d.ts",
+      "import": "./dist/MultiSelector.js",
+      "default": "./dist/MultiSelector.js"
+    },
+    "./CheckboxList": {
+      "types": "./dist/CheckboxList.d.ts",
+      "import": "./dist/CheckboxList.js",
+      "default": "./dist/CheckboxList.js"
+    },
+    "./SideNav": {
+      "types": "./dist/SideNav.d.ts",
+      "import": "./dist/SideNav.js",
+      "default": "./dist/SideNav.js"
+    },
+    "./TopNav": {
+      "types": "./dist/TopNav.d.ts",
+      "import": "./dist/TopNav.js",
+      "default": "./dist/TopNav.js"
+    },
+    "./TreeList": {
+      "types": "./dist/TreeList.d.ts",
+      "import": "./dist/TreeList.js",
+      "default": "./dist/TreeList.js"
+    },
+    "./CommandPalette": {
+      "types": "./dist/CommandPalette.d.ts",
+      "import": "./dist/CommandPalette.js",
+      "default": "./dist/CommandPalette.js"
+    },
+    "./Drawer": {
+      "types": "./dist/Drawer.d.ts",
+      "import": "./dist/Drawer.js",
+      "default": "./dist/Drawer.js"
+    },
+    "./InfoTip": {
+      "types": "./dist/InfoTip.d.ts",
+      "import": "./dist/InfoTip.js",
+      "default": "./dist/InfoTip.js"
+    },
+    "./MobileNav": {
+      "types": "./dist/MobileNav.d.ts",
+      "import": "./dist/MobileNav.js",
+      "default": "./dist/MobileNav.js"
+    },
+    "./MoreMenu": {
+      "types": "./dist/MoreMenu.d.ts",
+      "import": "./dist/MoreMenu.js",
+      "default": "./dist/MoreMenu.js"
+    },
+    "./NavMenu": {
+      "types": "./dist/NavMenu.d.ts",
+      "import": "./dist/NavMenu.js",
+      "default": "./dist/NavMenu.js"
+    },
+    "./NumberStepper": {
+      "types": "./dist/NumberStepper.d.ts",
+      "import": "./dist/NumberStepper.js",
+      "default": "./dist/NumberStepper.js"
+    },
+    "./Avatar": {
+      "types": "./dist/Avatar.d.ts",
+      "import": "./dist/Avatar.js",
+      "default": "./dist/Avatar.js"
+    },
+    "./AvatarGroup": {
+      "types": "./dist/AvatarGroup.d.ts",
+      "import": "./dist/AvatarGroup.js",
+      "default": "./dist/AvatarGroup.js"
+    },
+    "./Item": {
+      "types": "./dist/Item.d.ts",
+      "import": "./dist/Item.js",
+      "default": "./dist/Item.js"
+    },
+    "./List": {
+      "types": "./dist/List.d.ts",
+      "import": "./dist/List.js",
+      "default": "./dist/List.js"
+    },
+    "./MetadataList": {
+      "types": "./dist/MetadataList.d.ts",
+      "import": "./dist/MetadataList.js",
+      "default": "./dist/MetadataList.js"
+    },
+    "./StatusDot": {
+      "types": "./dist/StatusDot.d.ts",
+      "import": "./dist/StatusDot.js",
+      "default": "./dist/StatusDot.js"
+    },
+    "./Table": {
+      "types": "./dist/Table.d.ts",
+      "import": "./dist/Table.js",
+      "default": "./dist/Table.js"
+    },
+    "./Carousel": {
+      "types": "./dist/Carousel.d.ts",
+      "import": "./dist/Carousel.js",
+      "default": "./dist/Carousel.js"
+    },
+    "./OverflowList": {
+      "types": "./dist/OverflowList.d.ts",
+      "import": "./dist/OverflowList.js",
+      "default": "./dist/OverflowList.js"
+    },
+    "./Thumbnail": {
+      "types": "./dist/Thumbnail.d.ts",
+      "import": "./dist/Thumbnail.js",
+      "default": "./dist/Thumbnail.js"
+    },
+    "./Toolbar": {
+      "types": "./dist/Toolbar.d.ts",
+      "import": "./dist/Toolbar.js",
+      "default": "./dist/Toolbar.js"
+    },
+    "./ScrollableArea": {
+      "types": "./dist/ScrollableArea.d.ts",
+      "import": "./dist/ScrollableArea.js",
+      "default": "./dist/ScrollableArea.js"
+    },
+    "./Blockquote": {
+      "types": "./dist/Blockquote.d.ts",
+      "import": "./dist/Blockquote.js",
+      "default": "./dist/Blockquote.js"
+    },
+    "./Section": {
+      "types": "./dist/Section.d.ts",
+      "import": "./dist/Section.js",
+      "default": "./dist/Section.js"
+    },
+    "./Layout": {
+      "types": "./dist/Layout.d.ts",
+      "import": "./dist/Layout.js",
+      "default": "./dist/Layout.js"
+    },
+    "./AppShell": {
+      "types": "./dist/AppShell.d.ts",
+      "import": "./dist/AppShell.js",
+      "default": "./dist/AppShell.js"
+    },
+    "./Markdown": {
+      "types": "./dist/Markdown.d.ts",
+      "import": "./dist/Markdown.js",
+      "default": "./dist/Markdown.js"
+    },
+    "./AspectRatio": {
+      "types": "./dist/AspectRatio.d.ts",
+      "import": "./dist/AspectRatio.js",
+      "default": "./dist/AspectRatio.js"
+    },
+    "./Center": {
+      "types": "./dist/Center.d.ts",
+      "import": "./dist/Center.js",
+      "default": "./dist/Center.js"
+    },
+    "./ButtonGroup": {
+      "types": "./dist/ButtonGroup.d.ts",
+      "import": "./dist/ButtonGroup.js",
+      "default": "./dist/ButtonGroup.js"
+    },
+    "./Code": {
+      "types": "./dist/Code.d.ts",
+      "import": "./dist/Code.js",
+      "default": "./dist/Code.js"
+    },
+    "./CodeBlock": {
+      "types": "./dist/CodeBlock.d.ts",
+      "import": "./dist/CodeBlock.js",
+      "default": "./dist/CodeBlock.js"
+    },
+    "./Token": {
+      "types": "./dist/Token.d.ts",
+      "import": "./dist/Token.js",
+      "default": "./dist/Token.js"
+    },
+    "./Timer": {
+      "types": "./dist/Timer.d.ts",
+      "import": "./dist/Timer.js",
+      "default": "./dist/Timer.js"
+    },
+    "./Timestamp": {
+      "types": "./dist/Timestamp.d.ts",
+      "import": "./dist/Timestamp.js",
+      "default": "./dist/Timestamp.js"
+    },
+    "./Outline": {
+      "types": "./dist/Outline.d.ts",
+      "import": "./dist/Outline.js",
+      "default": "./dist/Outline.js"
+    },
+    "./Overlay": {
+      "types": "./dist/Overlay.d.ts",
+      "import": "./dist/Overlay.js",
+      "default": "./dist/Overlay.js"
+    },
+    "./Citation": {
+      "types": "./dist/Citation.d.ts",
+      "import": "./dist/Citation.js",
+      "default": "./dist/Citation.js"
+    },
+    "./ComplexSelector": {
+      "types": "./dist/ComplexSelector.d.ts",
+      "import": "./dist/ComplexSelector.js",
+      "default": "./dist/ComplexSelector.js"
+    },
+    "./PowerSearch": {
+      "types": "./dist/PowerSearch.d.ts",
+      "import": "./dist/PowerSearch.js",
+      "default": "./dist/PowerSearch.js"
+    },
+    "./Swipe": {
+      "types": "./dist/Swipe.d.ts",
+      "import": "./dist/Swipe.js",
+      "default": "./dist/Swipe.js"
+    },
+    "./Chat": {
+      "types": "./dist/Chat.d.ts",
+      "import": "./dist/Chat.js",
+      "default": "./dist/Chat.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "dependencies": {
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "lucide-react": "1.44.0",
+    "radix-ui": "1.6.7",
+    "tailwind-merge": "3.6.0"
+  },
+  "scripts": {
+    "build": "vite build --config vite.config.ts && tsc -p tsconfig.build.json"
+  }
+}

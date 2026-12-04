@@ -1,0 +1,23 @@
+/* =============================================================================
+   Kynthos · 库样式总入口（@kynthos/ui/kynthos.css）
+
+   分层从低到高：reset → theme → base → components → utilities。
+   所有层都在 kynthos 命名空间下，消费者未分层的 CSS 永远压过库样式；
+   消费者自己声明的 layer 只要在本文件之后声明，也能覆盖对应层。
+
+   Tailwind 工具类加 k: 前缀（k:bg-accent），主题变量加 --kynthos- 前缀，
+   主题属性是 data-kynthos-theme / data-kynthos-brand。三项一起保证
+   消费者即使也有 --surface、.flex、data-kynthos-theme，也不会互相污染。
+
+   例外（Tailwind 编译产物，无元素样式）：
+   - @layer properties 与顶层的 @property --tw-* 注册由 Tailwind 生成，
+     只声明 --tw-* 自定义属性的初始值，无法改名或移入 kynthos 层。
+   ============================================================================= */
+@layer kynthos.reset, kynthos.theme, kynthos.base, kynthos.components, kynthos.utilities;
+
+@import "tailwindcss/theme.css" layer(kynthos.theme) prefix(k);
+@import "./foundations/reset.css";
+@import "./tokens/tokens.css";
+@import "./foundations/base.css";
+@import "./foundations/tailwind-theme.css";
+@import "tailwindcss/utilities.css" layer(kynthos.utilities);

@@ -1,0 +1,196 @@
+/* Kynthos · Tailwind 4 桥接
+   思路参考 astryx packages/core/src/tailwind-theme.css（MIT）：把语义 token
+   投影成 Tailwind 主题变量；@theme reference inline 不发射运行时声明，
+   工具类直接引用 token，换肤/换主题自动跟随。
+
+   状态色按绘制属性分工：
+   - bg-<status> / fill-<status>      → 强填充 --<status>
+   - text-<status>                    → 页面文字 --<status>-ink
+   - border-/ring-/outline-<status>   → 图标与边框跟随 -ink
+   - 压在其上的内容                   → --on-<status>（显式 bg-<status> 时用）
+*/
+
+/* 收紧命名空间：圆角与阴影只留 Kynthos 自己的档位。Tailwind 默认主题里的
+   --radius-sm/md/lg/xl… 与 --shadow-sm/md/lg/xl… 经 k: 前缀泄漏进库的命名空间，
+   组件里没人用，但写错时不会报错，只会悄悄拿到未 token 化的默认值。
+   清空后 k:rounded-md、k:shadow-sm 这类写法不再生成 CSS，lint-styles 会点名。
+   必须写在下面 @theme reference inline 之前：后面的声明会把档位补回来。 */
+@theme {
+  --radius-*: initial;
+  --shadow-*: initial;
+}
+
+@theme reference inline {
+  /* --- 表面与文字 --------------------------------------------------------- */
+  --color-page: var(--kynthos-page);
+  --color-surface: var(--kynthos-surface);
+  --color-inset: var(--kynthos-inset);
+  --color-hover: var(--kynthos-hover);
+  --color-hover-strong: var(--kynthos-hover-strong);
+  --color-selected: var(--kynthos-hover-strong);
+  --color-fill: var(--kynthos-hover-strong);
+  --color-ink: var(--kynthos-ink);
+  --color-ink-2: var(--kynthos-ink-2);
+  --color-ink-3: var(--kynthos-ink-3);
+  --color-line: var(--kynthos-line);
+  --color-line-strong: var(--kynthos-line-strong);
+  --color-line-control: var(--kynthos-line-control);
+  --color-field: var(--kynthos-field);
+
+  /* --- accent 与状态色 ---------------------------------------------------- */
+  --color-accent: var(--kynthos-accent);
+  --color-accent-hover: var(--kynthos-accent-hover);
+  --color-accent-ink: var(--kynthos-accent-ink);
+  --color-accent-tint: var(--kynthos-accent-tint);
+  --color-on-accent: var(--kynthos-on-accent);
+
+  --color-success: var(--kynthos-success);
+  --color-success-ink: var(--kynthos-success-ink);
+  --color-success-tint: var(--kynthos-success-tint);
+  --color-on-success: var(--kynthos-on-success);
+
+  --color-warning: var(--kynthos-warning);
+  --color-warning-ink: var(--kynthos-warning-ink);
+  --color-warning-tint: var(--kynthos-warning-tint);
+  --color-on-warning: var(--kynthos-on-warning);
+
+  --color-danger: var(--kynthos-danger);
+  --color-danger-hover: var(--kynthos-danger-hover);
+  --color-danger-ink: var(--kynthos-danger-ink);
+  --color-danger-tint: var(--kynthos-danger-tint);
+  --color-on-danger: var(--kynthos-on-danger);
+
+  /* 文字类工具类读 -ink，而不是强填充色。 */
+  --text-color-accent: var(--kynthos-accent-ink);
+  --text-color-success: var(--kynthos-success-ink);
+  --text-color-warning: var(--kynthos-warning-ink);
+  --text-color-danger: var(--kynthos-danger-ink);
+  --placeholder-color-accent: var(--kynthos-accent-ink);
+  --placeholder-color-success: var(--kynthos-success-ink);
+  --placeholder-color-warning: var(--kynthos-warning-ink);
+  --placeholder-color-danger: var(--kynthos-danger-ink);
+  --caret-color-accent: var(--kynthos-accent-ink);
+  --caret-color-success: var(--kynthos-success-ink);
+  --caret-color-warning: var(--kynthos-warning-ink);
+  --caret-color-danger: var(--kynthos-danger-ink);
+
+  /* 线类工具类也读 -ink。 */
+  --border-color-accent: var(--kynthos-accent-ink);
+  --border-color-success: var(--kynthos-success-ink);
+  --border-color-warning: var(--kynthos-warning-ink);
+  --border-color-danger: var(--kynthos-danger-ink);
+  --outline-color-accent: var(--kynthos-accent-ink);
+  --outline-color-success: var(--kynthos-success-ink);
+  --outline-color-warning: var(--kynthos-warning-ink);
+  --outline-color-danger: var(--kynthos-danger-ink);
+  --ring-color-accent: var(--kynthos-accent-ink);
+  --ring-color-success: var(--kynthos-success-ink);
+  --ring-color-warning: var(--kynthos-warning-ink);
+  --ring-color-danger: var(--kynthos-danger-ink);
+
+  /* --- 浮层、媒体、代码 --------------------------------------------------- */
+  --color-tooltip: var(--kynthos-tooltip-bg);
+  --color-tooltip-fg: var(--kynthos-tooltip-fg);
+  --color-scrim: var(--kynthos-scrim);
+  /* 文本选区：k:selection:bg-selection 用它，不能再用 accent-tint（看不见）。 */
+  --color-selection: var(--kynthos-selection-bg);
+  --color-selection-fg: var(--kynthos-selection-fg);
+  --color-media: var(--kynthos-media);
+  --color-on-media: var(--kynthos-on-media);
+  --color-paper: var(--kynthos-paper);
+  --color-focus: var(--kynthos-focus-ring-color);
+  --color-code: var(--kynthos-syntax-bg);
+
+  /* --- 控件高度：h-control-md / size-control-lg 这类语义类 ----------------- */
+  --spacing-control-2xs: var(--kynthos-size-2xs);
+  --spacing-control-xs: var(--kynthos-size-xs);
+  --spacing-control-sm: var(--kynthos-size-sm);
+  --spacing-control-md: var(--kynthos-size-md);
+  --spacing-control-lg: var(--kynthos-size-lg);
+  --spacing-control-xl: var(--kynthos-size-xl);
+
+  /* --- 头像尺寸：size-avatar-md 这类语义类 ---------------------------------- */
+  --spacing-avatar-xsm: var(--kynthos-size-avatar-xsm);
+  --spacing-avatar-sm: var(--kynthos-size-avatar-sm);
+  --spacing-avatar-md: var(--kynthos-size-avatar-md);
+  --spacing-avatar-lg: var(--kynthos-size-avatar-lg);
+  --spacing-avatar-xl: var(--kynthos-size-avatar-xl);
+  --spacing-avatar-2xl: var(--kynthos-size-avatar-2xl);
+  --spacing-avatar-3xl: var(--kynthos-size-avatar-3xl);
+  --spacing-avatar-4xl: var(--kynthos-size-avatar-4xl);
+
+  /* --- 圆角 --------------------------------------------------------------- */
+  --radius-xs: var(--kynthos-radius-xs);
+  --radius-chip: var(--kynthos-radius-chip);
+  --radius-control: var(--kynthos-radius-control);
+  --radius-card: var(--kynthos-radius-card);
+  --radius-window: var(--kynthos-radius-window);
+  --radius-full: var(--kynthos-radius-full);
+
+  /* --- 阴影 --------------------------------------------------------------- */
+  --shadow-hairline: var(--kynthos-shadow-hairline);
+  --shadow-hairline-strong: var(--kynthos-shadow-hairline-strong);
+  --shadow-btn: var(--kynthos-shadow-btn);
+  --shadow-card: var(--kynthos-shadow-card);
+  --shadow-raised: var(--kynthos-shadow-raised);
+  --shadow-overlay: var(--kynthos-shadow-overlay);
+  --shadow-focus: var(--kynthos-shadow-focus);
+  --shadow-invalid: var(--kynthos-shadow-invalid);
+  --shadow-tooltip: var(--kynthos-shadow-tooltip);
+  --shadow-inset-highlight: var(--kynthos-shadow-inset-highlight);
+
+  /* --- 动效与层级 --------------------------------------------------------- */
+  --transition-duration-fast: var(--kynthos-duration-fast);
+  --transition-duration-base: var(--kynthos-duration-base);
+  --transition-duration-slow: var(--kynthos-duration-slow);
+  --transition-duration-slower: var(--kynthos-duration-slower);
+  --ease-standard: var(--kynthos-ease-standard);
+  --ease-out-strong: var(--kynthos-ease-out-strong);
+  /* k:transition 省略时长/曲线时走 token，而不是 Tailwind 的 150ms / cubic-bezier 默认值。 */
+  --default-transition-duration: var(--kynthos-duration-base);
+  --default-transition-timing-function: var(--kynthos-ease-standard);
+  /* 占位脉冲与旋转的节奏来自 tokens.css；关键帧仍是 Tailwind 的 pulse/spin/ping。 */
+  --animate-pulse: pulse var(--kynthos-duration-pulse) var(--kynthos-ease-pulse) infinite;
+  --animate-spin: spin var(--kynthos-duration-spin) linear infinite;
+  --animate-ping: ping var(--kynthos-duration-ping) var(--kynthos-ease-standard) infinite;
+
+  --z-index-base: var(--kynthos-z-base);
+  --z-index-drawer: var(--kynthos-z-drawer);
+  --z-index-scrim: var(--kynthos-z-scrim);
+  --z-index-overlay: var(--kynthos-z-overlay);
+  --z-index-toast: var(--kynthos-z-toast);
+  /* 组件里还在写 k:z-0 / k:z-10 / k:z-20：把这三档直接接到 token 上，
+     组件不用改写法就已经走 token，不再拿 Tailwind 的裸数值。
+     k:z-1 / k:z-2 / k:-z-10 / k:z-auto 仍是默认值，需要组件侧改写后再收紧。 */
+  --z-index-0: var(--kynthos-z-base);
+  --z-index-10: var(--kynthos-z-content);
+  --z-index-20: var(--kynthos-z-top);
+}
+
+/* 字体与字号：Tailwind 原生档位，随根字号缩放（沿用 Dela 的取舍）。
+   这一组需要真实发射变量，故不用 reference inline；并用 static 强制发射：
+   默认 @theme 只发射「被工具类用到」的变量，--k-font-sans / --k-font-serif 在
+   组件里没有对应的 k:font-* 工具类，会被整段 tree-shake 掉，产物里就查无此变量了。 */
+@theme static {
+  --font-sans: var(--kynthos-font-sans);
+  --font-mono: var(--kynthos-font-mono);
+  /* 文档站的展示字体：呼应 Aesthetic_Profile 的人文气质，不用于组件 UI。 */
+  --font-serif: var(--kynthos-font-serif);
+
+  --text-4xs: 0.5625rem;
+  --text-4xs--line-height: inherit;
+  --text-3xs: 0.625rem;
+  --text-3xs--line-height: inherit;
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: inherit;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: inherit;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: inherit;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+}

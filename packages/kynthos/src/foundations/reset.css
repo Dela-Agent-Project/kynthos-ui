@@ -1,0 +1,180 @@
+/* Kynthos reset：只做「清场」，零特异性（:where），任何后续 layer 都能覆盖。
+   思路参考 astryx reset.css 与 Tailwind preflight；本文件为自行改写。 */
+@layer kynthos.reset {
+  :where(*),
+  :where(*)::before,
+  :where(*)::after {
+    box-sizing: border-box;
+    border: 0 solid;
+  }
+
+  :where(*) {
+    margin: 0;
+  }
+
+  :where(html) {
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    text-size-adjust: 100%;
+  }
+
+  :where(body) {
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :where(h1, h2, h3, h4, h5, h6) {
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+  }
+
+  :where(p, h1, h2, h3, h4, h5, h6) {
+    overflow-wrap: break-word;
+  }
+
+  :where(a) {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  :where(b, strong) {
+    font-weight: bolder;
+  }
+
+  :where(code, kbd, samp, pre) {
+    font-family: var(--kynthos-font-mono);
+    font-size: 1em;
+  }
+
+  :where(small) {
+    font-size: 80%;
+  }
+
+  :where(sub, sup) {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+
+  :where(sub) {
+    bottom: -0.25em;
+  }
+
+  :where(sup) {
+    top: -0.5em;
+  }
+
+  :where(table) {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+
+  :where(button, input, optgroup, select, textarea) {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    background: transparent;
+    border-radius: 0;
+    opacity: 1;
+  }
+
+  :where(button, [type='button'], [type='reset'], [type='submit']) {
+    appearance: button;
+    -webkit-appearance: button;
+    background-color: transparent;
+    background-image: none;
+  }
+
+  :where(progress) {
+    vertical-align: baseline;
+  }
+
+  :where(::-webkit-inner-spin-button, ::-webkit-outer-spin-button) {
+    height: auto;
+  }
+
+  :where([type='search']) {
+    appearance: textfield;
+    -webkit-appearance: textfield;
+    outline-offset: -2px;
+  }
+
+  :where(textarea) {
+    resize: vertical;
+  }
+
+  :where(input::placeholder, textarea::placeholder) {
+    opacity: 1;
+    color: var(--kynthos-ink-3);
+  }
+
+  :where(button, input:where([type='button'], [type='reset'], [type='submit'])) {
+    -webkit-appearance: button;
+  }
+
+  :where(button:not(:disabled), [role='button']:not([aria-disabled='true'])) {
+    cursor: pointer;
+  }
+
+  :where(:disabled, [aria-disabled='true']) {
+    cursor: default;
+  }
+
+  :where(img, svg, video, canvas, audio, iframe, embed, object) {
+    display: block;
+    vertical-align: middle;
+  }
+
+  :where(img, video) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  :where(dialog) {
+    padding: 0;
+  }
+
+  :where(fieldset) {
+    min-width: 0;
+    padding: 0;
+  }
+
+  :where(legend) {
+    padding: 0;
+  }
+
+  :where(ol, ul, menu) {
+    list-style: none;
+    padding: 0;
+  }
+
+  :where(summary) {
+    display: list-item;
+  }
+
+  :where(hr) {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+
+  :where(abbr:where([title])) {
+    text-decoration: underline dotted;
+  }
+}
+
+/* [hidden] 必须压过任何 k:display 工具类，所以得用 !important。
+   但 important 的层序与正常声明相反（越早的层越强）：写在 kynthos.reset 里它就成了
+   整张样式表里最强的声明，reset「零特异性、随时可被覆盖」的定位被破坏。
+   挪到 kynthos.components：正常声明依旧压不过 important，行为不变，只是不再霸占最低层。 */
+@layer kynthos.components {
+  :where([hidden]:not([hidden='until-found'])) {
+    display: none !important;
+  }
+}

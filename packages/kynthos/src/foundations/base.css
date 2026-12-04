@@ -1,0 +1,69 @@
+/* Kynthos base：文档站与组件的共同底色、焦点规范与降级策略。
+   主体在 kynthos-base layer 内，消费者样式永远压过它；
+   只有必须用 !important 的降级兜底挪到了文件末尾的 kynthos.components。 */
+@layer kynthos.base {
+  html {
+    height: 100%;
+  }
+
+  body {
+    min-height: 100%;
+    background-color: var(--kynthos-page);
+    color: var(--kynthos-ink);
+    font-family: var(--kynthos-font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* 未显式声明边框色的元素统一取 token，避免浏览器默认 currentColor。 */
+  :where(*, ::before, ::after) {
+    border-color: var(--kynthos-line);
+  }
+
+  /* 默认的蓝色 tap highlight 与品牌色冲突；交互反馈由组件的 hover/active
+     状态承担。只在触摸设备上生效，鼠标端无变化。 */
+  @media (pointer: coarse) {
+    :where(a, button, summary, input, select, textarea, [role='button'], [role='tab'], [role='option']) {
+      -webkit-tap-highlight-color: transparent;
+    }
+  }
+
+  :where(:focus-visible) {
+    outline: var(--kynthos-focus-ring-width) solid var(--kynthos-focus-ring-color);
+    outline-offset: var(--kynthos-focus-ring-offset);
+  }
+
+  /* 选区用专门的 token：accent-tint 太浅，浅底上几乎看不出选中范围。 */
+  ::selection {
+    background-color: var(--kynthos-selection-bg);
+    color: var(--kynthos-selection-fg);
+  }
+
+  :where(code) {
+    font-family: var(--kynthos-font-mono);
+  }
+}
+
+/* 降低动效兜底必须用 !important 才压得住组件上的 transition / animation。
+   important 的层序与正常声明相反（越早的层越强），放在 kynthos.base 里就成了整张
+   样式表最强的几条声明，和 base「消费者永远压得过它」的定位冲突。
+   挪到 kynthos.components：所有正常声明照样压不过 important，但不再霸占低层。 */
+@layer kynthos.components {
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+
+    /* 加载指示器仍需可感知：旋转放慢而不是完全停住。 */
+    .k\:animate-spin {
+      animation-duration: calc(var(--kynthos-duration-spin) * 2) !important;
+    }
+  }
+}

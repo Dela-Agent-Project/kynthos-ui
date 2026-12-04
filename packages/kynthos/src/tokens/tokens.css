@@ -1,0 +1,542 @@
+/* =============================================================================
+   Kynthos · tokens —— 唯一事实源（INV1）
+
+   规矩（AGENTS.md 第 4 节）：
+   1. 颜色 token 一个名字只写一个值：light-dark(亮, 暗)。明暗切换靠
+      <html data-kynthos-theme> 的 color-scheme，不写 .dark 覆盖块、不用 dark: variant。
+   2. 词汇表沿用 Dela：surface/page/inset/line/field、ink 文字族、accent、
+      success/warning/danger。后缀文法：-ink 页面文字色、-tint 弱底色、
+      --on-<填充> 压在强填充上的反差内容色（≥4.5:1）。
+   3. 状态色五件套必须齐备：<状态>、<状态>-tint、<状态>-ink、--on-<状态>；
+      图标与边框默认跟随 -ink。
+   4. 新 token 只能在本文件诞生。组件缺 token 时报主控，不自行造。
+
+   色值来源：Dela/src/ui/tokens.css 抄值起步；为满足对比度地板，
+   强填充与 -ink 角色做了少量明度修正（原值在文字用途上不足 4.5:1）。
+   品牌色以 Aesthetic_Profile 的纸张色 #FDF7ED 与珊瑚红为参考，
+   落在 html[data-kynthos-brand='delight']；默认品牌 dela 保持 Dela 的冷蓝。
+   ============================================================================= */
+
+@layer kynthos.theme {
+  :root {
+    /* 未设置 data-kynthos-theme 时跟随系统；设置后由下方 [data-kynthos-theme] 规则接管。 */
+    color-scheme: light dark;
+  }
+
+  /* 同一份 token 值也声明在 [data-kynthos-theme] / [data-kynthos-brand] 作用域上。
+     light-dark() 在声明所在元素解析；局部预览（并排明暗、局部换品牌）
+     必须在作用域元素上重新声明，才能翻转。值只有一份，不是两套。 */
+  :root,
+  [data-kynthos-theme],
+  [data-kynthos-brand] {
+    /* --- surfaces：冷调中性面 ------------------------------------------------ */
+    --kynthos-page: light-dark(oklch(0.985 0.001 286.376), oklch(0.209 0.004 264.477));
+    --kynthos-surface: light-dark(oklch(1 0 0), oklch(0.26 0.006 271.191));
+    --kynthos-inset: light-dark(oklch(0.979 0.002 247.839), oklch(0.243 0.004 264.492));
+    --kynthos-hover: light-dark(oklch(0.97 0.002 247.839), oklch(0.289 0.006 271.22));
+    --kynthos-hover-strong: light-dark(oklch(0.933 0.003 247.86), oklch(0.318 0.007 274.747));
+
+    /* --- ink：页面文字族 ----------------------------------------------------- */
+    --kynthos-ink: light-dark(oklch(0.247 0.006 258.361), oklch(0.964 0.002 247.839));
+    --kynthos-ink-2: light-dark(oklch(0.506 0.01 264.477), oklch(0.731 0.008 260.731));
+    /* ink-3 用作 tertiary 文字（hint/placeholder），对比度按 4.5:1 修正；
+       Dela 原值 0.695/0.541 只够装饰线，不够文字。 */
+    --kynthos-ink-3: light-dark(oklch(0.53 0.009 264.505), oklch(0.67 0.008 260.731));
+
+    /* --- borders ------------------------------------------------------------- */
+    --kynthos-line: light-dark(oklch(0.946 0.003 264.542), oklch(0.308 0.006 258.354));
+    --kynthos-line-strong: light-dark(oklch(0.912 0.005 258.326), oklch(0.356 0.007 264.474));
+    /* 控件边界（输入框、复选框等）需可辨识，对相邻面 ≥3:1；
+       装饰性分隔线用 line，不用 line-control。 */
+    --kynthos-line-control: light-dark(oklch(0.62 0.012 260), oklch(0.58 0.012 260));
+    --kynthos-field: light-dark(oklch(0.961 0.001 286.375), oklch(0.293 0.006 271.223));
+
+    /* --- accent -------------------------------------------------------------- */
+    --kynthos-accent: light-dark(oklch(0.56 0.19 255), oklch(0.78 0.13 253));
+    /* hover 用专用填充色，不叠透明度：透明度会把压在填充上的文字一起淡化。 */
+    --kynthos-accent-hover: light-dark(oklch(0.53 0.19 255), oklch(0.82 0.12 253));
+    --kynthos-accent-ink: light-dark(oklch(0.52 0.18 255), oklch(0.788 0.113 248.33));
+    --kynthos-accent-tint: light-dark(oklch(0.96 0.019 252.878), oklch(0.78 0.13 253 / 0.16));
+    --kynthos-on-accent: light-dark(oklch(0.995 0.002 90), oklch(0.2 0.01 260));
+
+    /* --- status：五件套 ------------------------------------------------------ */
+    --kynthos-success: light-dark(oklch(0.535 0.15 151), oklch(0.8 0.13 153));
+    --kynthos-success-tint: light-dark(oklch(0.958 0.017 159.118), oklch(0.8 0.13 153 / 0.16));
+    --kynthos-success-ink: light-dark(oklch(0.48 0.13 151), oklch(0.79 0.13 153));
+    --kynthos-on-success: light-dark(oklch(0.995 0.002 90), oklch(0.2 0.02 150));
+
+    /* warning 亮色取 0.66：ProgressBar 的填充对白色/浅 surface 轨道需 ≥3:1，
+       0.689 只有 2.9:1；on-warning 仍是深色，对比度保持 5.4:1 以上。 */
+    --kynthos-warning: light-dark(oklch(0.66 0.179 49.902), oklch(0.84 0.14 60));
+    --kynthos-warning-tint: light-dark(oklch(0.964 0.021 67.581), oklch(0.84 0.14 60 / 0.16));
+    --kynthos-warning-ink: light-dark(oklch(0.5 0.12 62), oklch(0.82 0.13 62));
+    --kynthos-on-warning: light-dark(oklch(0.2 0.03 60), oklch(0.22 0.04 60));
+
+    --kynthos-danger: light-dark(oklch(0.56 0.19 25), oklch(0.78 0.14 22));
+    --kynthos-danger-hover: light-dark(oklch(0.53 0.19 25), oklch(0.82 0.13 22));
+    --kynthos-danger-tint: light-dark(oklch(0.956 0.017 17.462), oklch(0.78 0.14 22 / 0.16));
+    --kynthos-danger-ink: light-dark(oklch(0.52 0.18 25), oklch(0.79 0.12 22));
+    --kynthos-on-danger: light-dark(oklch(0.995 0.002 90), oklch(0.2 0.02 20));
+
+    /* --- 浮层与遮罩 ---------------------------------------------------------- */
+    --kynthos-tooltip-bg: light-dark(oklch(0.272 0.008 264.435), oklch(0.182 0.004 264.459));
+    --kynthos-tooltip-fg: light-dark(oklch(0.976 0.002 247.839), oklch(0.964 0.002 247.839));
+    --kynthos-tooltip-border: light-dark(oklch(0.356 0.007 264.474), oklch(0.308 0.006 258.354));
+    --kynthos-scrim: light-dark(oklch(0 0 0 / 0.3), oklch(0 0 0 / 0.5));
+
+    /* --- 文本选区 ------------------------------------------------------------
+       不能用 accent-tint：它太浅，选区在浅底上几乎看不出来。选区底取主色的
+       中间调（不透明），前景取对应主题的 ink，对比度由 check-contrast 守住。 */
+    --kynthos-selection-bg: light-dark(oklch(0.84 0.075 255), oklch(0.42 0.11 253));
+    --kynthos-selection-fg: light-dark(oklch(0.247 0.006 258.361), oklch(0.964 0.002 247.839));
+
+    /* 不随主题变化：媒体底色与压在媒体上的内容。 */
+    --kynthos-media: oklch(0 0 0);
+    --kynthos-on-media: oklch(1 0 0);
+    --kynthos-paper: oklch(1 0 0);
+
+    /* --- 阴影：颜色槽用 light-dark 包裹，整串阴影可用 ------------------------- */
+    --kynthos-shadow-ring: light-dark(var(--kynthos-line), oklch(1 0 0 / 0.11));
+    --kynthos-shadow-ring-strong: light-dark(var(--kynthos-line-strong), oklch(1 0 0 / 0.1));
+    --kynthos-shadow-ring-raised: light-dark(var(--kynthos-line), oklch(1 0 0 / 0.13));
+    --kynthos-shadow-ring-overlay: light-dark(var(--kynthos-line), oklch(1 0 0 / 0.15));
+    --kynthos-shadow-color-soft: light-dark(oklch(0 0 0 / 0.04), oklch(0 0 0 / 0.2));
+    --kynthos-shadow-color-mid: light-dark(oklch(0 0 0 / 0.03), oklch(0 0 0 / 0.22));
+    --kynthos-shadow-color-deep: light-dark(oklch(0 0 0 / 0.03), oklch(0 0 0 / 0.3));
+    --kynthos-shadow-color-faint: light-dark(oklch(0 0 0 / 0.01), oklch(0 0 0 / 0.34));
+
+    --kynthos-shadow-hairline: 0 0 0 1px var(--kynthos-line);
+    --kynthos-shadow-hairline-strong: 0 0 0 1px var(--kynthos-line-strong);
+    --kynthos-shadow-btn:
+      0 0 0 1px var(--kynthos-shadow-ring-strong), 0 1px 2px var(--kynthos-shadow-color-soft);
+    --kynthos-shadow-card:
+      0 0 0 1px var(--kynthos-shadow-ring), 0 18px 47px var(--kynthos-shadow-color-mid),
+      0 7.5px 19px var(--kynthos-shadow-color-deep), 0 4px 10.5px var(--kynthos-shadow-color-deep),
+      0 2.3px 5.8px var(--kynthos-shadow-color-faint), 0 1.2px 3.1px var(--kynthos-shadow-color-faint),
+      0 0.5px 1.3px var(--kynthos-shadow-color-faint);
+    --kynthos-shadow-raised:
+      0 0 0 1px var(--kynthos-shadow-ring-raised), 0 17.54px 23.39px var(--kynthos-shadow-color-soft),
+      0 9.4px 12.5px var(--kynthos-shadow-color-mid), 0 5.25px 7px var(--kynthos-shadow-color-deep),
+      0 2.79px 3.72px -2px var(--kynthos-shadow-color-faint),
+      0 1.16px 1.5px var(--kynthos-shadow-color-faint);
+    --kynthos-shadow-overlay:
+      0 0 0 1px var(--kynthos-shadow-ring-overlay), 0 25px 50px var(--kynthos-shadow-color-soft),
+      0 12px 24px var(--kynthos-shadow-color-mid), 0 6px 12px var(--kynthos-shadow-color-deep),
+      0 3px 6px var(--kynthos-shadow-color-faint), 0 1.5px 3px var(--kynthos-shadow-color-faint);
+    --kynthos-shadow-focus: 0 0 0 1px var(--kynthos-accent), 0 0 0 4px var(--kynthos-focus-ring-halo);
+    --kynthos-shadow-invalid: 0 0 0 1px var(--kynthos-danger);
+    --kynthos-shadow-tooltip: 0 0 0 1px var(--kynthos-tooltip-border);
+    --kynthos-shadow-inset-highlight: inset 0 1px 0 oklch(1 0 0 / 0.14);
+
+    /* --- 字体：组件与文档站共用，随根字号缩放 --------------------------------- */
+    --kynthos-font-sans:
+      ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+      'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+      'Segoe UI Symbol', 'Noto Color Emoji';
+    --kynthos-font-mono:
+      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+      monospace;
+    /* 文档站的展示字体：呼应 Aesthetic_Profile 的人文气质，不用于组件 UI。 */
+    --kynthos-font-serif:
+      Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', serif;
+
+    /* --- 焦点规范 ------------------------------------------------------------ */
+    --kynthos-focus-ring-color: var(--kynthos-accent);
+    --kynthos-focus-ring-width: 2px;
+    --kynthos-focus-ring-offset: 2px;
+    /* 焦点光晕：主色的半透明版本。accent-tint 太浅，光晕压在浅底上几乎看不见，
+       所以单独给一个 token，--kynthos-shadow-focus 的外圈读它。 */
+    --kynthos-focus-ring-halo: light-dark(oklch(0.56 0.19 255 / 0.35), oklch(0.78 0.13 253 / 0.4));
+
+    /* --- 控件高度档：2xs–xl = 20/24/28/32/40/48px ---------------------------- */
+    --kynthos-size-2xs: 1.25rem;
+    --kynthos-size-xs: 1.5rem;
+    --kynthos-size-sm: 1.75rem;
+    --kynthos-size-md: 2rem;
+    --kynthos-size-lg: 2.5rem;
+    --kynthos-size-xl: 3rem;
+
+    /* --- 头像尺寸档：20/24/36/48/60/72/96/144px ------------------------------ */
+    /* 头像不是控件，尺寸与控件高度档不完全重合；大尺寸单独成档，组件里不写裸像素。 */
+    --kynthos-size-avatar-xsm: 1.25rem;
+    --kynthos-size-avatar-sm: 1.5rem;
+    --kynthos-size-avatar-md: 2.25rem;
+    --kynthos-size-avatar-lg: 3rem;
+    --kynthos-size-avatar-xl: 3.75rem;
+    --kynthos-size-avatar-2xl: 4.5rem;
+    --kynthos-size-avatar-3xl: 6rem;
+    --kynthos-size-avatar-4xl: 9rem;
+
+    /* --- 圆角 ---------------------------------------------------------------- */
+    /* xs 是最小档（行内链接的焦点圆角），full 是药丸形；两者都在 tailwind-theme.css
+       桥接成 --radius-xs / --radius-full，k:rounded-xs 与 k:rounded-full 不再回退到
+       Tailwind 默认值。 */
+    --kynthos-radius-xs: 0.125rem;
+    --kynthos-radius-chip: 0.375rem;
+    --kynthos-radius-control: 0.5rem;
+    --kynthos-radius-card: 0.625rem;
+    --kynthos-radius-window: 0.875rem;
+    --kynthos-radius-full: 9999px;
+
+    /* --- 动效 ---------------------------------------------------------------- */
+    --kynthos-duration-fast: 100ms;
+    --kynthos-duration-base: 150ms;
+    --kynthos-duration-slow: 200ms;
+    --kynthos-duration-slower: 300ms;
+    /* 旋转加载指示器一圈的时长；Button 的 loading 图标与 Spinner 共用。 */
+    --kynthos-duration-spin: 1000ms;
+    /* 占位脉冲：Skeleton 与 ProgressBar 的不确定态共用；2s 是缓慢呼吸，
+       不从 Tailwind 内置 animate-pulse 取值，保证主题可统一调整。 */
+    --kynthos-duration-pulse: 2000ms;
+    /* StatusDot 的 ping 环：一圈向外扩散的时长，与 pulse 的呼吸节奏分开取值。 */
+    --kynthos-duration-ping: 1000ms;
+    --kynthos-ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+    --kynthos-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+    --kynthos-ease-pulse: cubic-bezier(0.4, 0, 0.6, 1);
+
+    /* --- 层级 ---------------------------------------------------------------- */
+    /* 全局层级阶梯（drawer → toast）与组件内部的局部叠放（base / content / top）分开命名：
+       局部三档在 tailwind-theme.css 桥接成 --z-index-0/10/20，组件里的 k:z-0/10/20
+       读 token，不再写裸数字。 */
+    --kynthos-z-base: 0;
+    --kynthos-z-content: 10;
+    --kynthos-z-top: 20;
+    --kynthos-z-drawer: 30;
+    --kynthos-z-scrim: 40;
+    --kynthos-z-overlay: 50;
+    --kynthos-z-toast: 70;
+
+    /* --- 组件域 token -------------------------------------------------------- */
+    /* Carousel 边缘渐隐的起点色；跟随所在作用域的 surface，局部换肤自动跟随。 */
+    --kynthos-carousel-fade: var(--kynthos-surface);
+  }
+
+  /* 明暗由 data-kynthos-theme 决定；未设置时跟随系统（:root 的 color-scheme: light dark）。
+     同时设置 color-scheme，让滚动条与原生控件跟随。
+     选择器不加 html 前缀：任何元素带 data-kynthos-theme 都能局部翻转，
+     组件演示可以并排展示明暗两态（galley 与 Themes 页用）。 */
+  [data-kynthos-theme='light'] {
+    color-scheme: light;
+  }
+  [data-kynthos-theme='dark'] {
+    color-scheme: dark;
+  }
+
+  /* =============================================================================
+     品牌主题：换一套主色与表面色，机制与默认品牌相同（仍是一个 token 两个值）。
+     默认 brand 不写 data-kynthos-brand 即为 dela。
+     ============================================================================= */
+
+  [data-kynthos-brand='delight'] {
+    --kynthos-page: light-dark(oklch(0.976 0.014 85), oklch(0.205 0.008 65));
+    --kynthos-surface: light-dark(oklch(0.992 0.008 85), oklch(0.252 0.009 65));
+    --kynthos-inset: light-dark(oklch(0.958 0.016 85), oklch(0.238 0.008 65));
+    --kynthos-hover: light-dark(oklch(0.948 0.018 82), oklch(0.286 0.009 65));
+    --kynthos-hover-strong: light-dark(oklch(0.922 0.02 82), oklch(0.318 0.01 65));
+
+    --kynthos-ink: light-dark(oklch(0.26 0.012 60), oklch(0.96 0.006 80));
+    --kynthos-ink-2: light-dark(oklch(0.46 0.015 60), oklch(0.74 0.01 75));
+    --kynthos-ink-3: light-dark(oklch(0.52 0.015 65), oklch(0.67 0.01 75));
+
+    --kynthos-line: light-dark(oklch(0.93 0.012 80), oklch(0.31 0.008 65));
+    --kynthos-line-strong: light-dark(oklch(0.895 0.014 80), oklch(0.36 0.01 65));
+    --kynthos-line-control: light-dark(oklch(0.6 0.014 70), oklch(0.58 0.01 65));
+    --kynthos-field: light-dark(oklch(0.952 0.012 80), oklch(0.29 0.008 65));
+
+    --kynthos-accent: light-dark(oklch(0.58 0.16 28), oklch(0.78 0.12 30));
+    --kynthos-accent-hover: light-dark(oklch(0.55 0.16 28), oklch(0.82 0.11 30));
+    --kynthos-accent-ink: light-dark(oklch(0.52 0.16 28), oklch(0.8 0.1 30));
+    --kynthos-accent-tint: light-dark(oklch(0.95 0.03 35), oklch(0.78 0.12 30 / 0.16));
+    --kynthos-on-accent: light-dark(oklch(0.995 0.002 90), oklch(0.2 0.01 60));
+
+    --kynthos-success: light-dark(oklch(0.535 0.15 151), oklch(0.8 0.13 153));
+    --kynthos-success-tint: light-dark(oklch(0.958 0.02 155), oklch(0.8 0.13 153 / 0.16));
+    --kynthos-success-ink: light-dark(oklch(0.48 0.13 151), oklch(0.79 0.13 153));
+    --kynthos-on-success: light-dark(oklch(0.995 0.002 90), oklch(0.2 0.02 150));
+
+    --kynthos-warning: light-dark(oklch(0.66 0.179 49.902), oklch(0.84 0.14 60));
+    --kynthos-warning-tint: light-dark(oklch(0.964 0.024 62), oklch(0.84 0.14 60 / 0.16));
+    --kynthos-warning-ink: light-dark(oklch(0.5 0.12 62), oklch(0.82 0.13 62));
+    --kynthos-on-warning: light-dark(oklch(0.2 0.03 60), oklch(0.22 0.04 60));
+
+    --kynthos-danger: light-dark(oklch(0.56 0.19 25), oklch(0.78 0.14 22));
+    --kynthos-danger-hover: light-dark(oklch(0.53 0.19 25), oklch(0.82 0.13 22));
+    --kynthos-danger-tint: light-dark(oklch(0.956 0.02 20), oklch(0.78 0.14 22 / 0.16));
+    --kynthos-danger-ink: light-dark(oklch(0.52 0.18 25), oklch(0.79 0.12 22));
+    --kynthos-on-danger: light-dark(oklch(0.995 0.002 90), oklch(0.2 0.02 20));
+
+    --kynthos-tooltip-bg: light-dark(oklch(0.272 0.02 55), oklch(0.18 0.006 65));
+    --kynthos-tooltip-fg: light-dark(oklch(0.976 0.006 85), oklch(0.964 0.004 80));
+    --kynthos-tooltip-border: light-dark(oklch(0.356 0.02 55), oklch(0.31 0.008 65));
+    --kynthos-scrim: light-dark(oklch(0.14 0.02 55 / 0.35), oklch(0 0 0 / 0.55));
+
+    --kynthos-selection-bg: light-dark(oklch(0.86 0.07 30), oklch(0.42 0.11 30));
+    --kynthos-selection-fg: light-dark(oklch(0.26 0.012 60), oklch(0.96 0.006 80));
+
+    --kynthos-focus-ring-halo: light-dark(oklch(0.58 0.16 28 / 0.35), oklch(0.78 0.12 30 / 0.4));
+  }
+
+  [data-kynthos-brand='graphite'] {
+    --kynthos-page: light-dark(oklch(0.98 0 0), oklch(0.205 0 0));
+    --kynthos-surface: light-dark(oklch(1 0 0), oklch(0.255 0 0));
+    --kynthos-inset: light-dark(oklch(0.972 0 0), oklch(0.238 0 0));
+    --kynthos-hover: light-dark(oklch(0.955 0 0), oklch(0.285 0 0));
+    --kynthos-hover-strong: light-dark(oklch(0.925 0 0), oklch(0.315 0 0));
+
+    --kynthos-ink: light-dark(oklch(0.22 0 0), oklch(0.96 0 0));
+    --kynthos-ink-2: light-dark(oklch(0.45 0 0), oklch(0.74 0 0));
+    --kynthos-ink-3: light-dark(oklch(0.52 0 0), oklch(0.67 0 0));
+
+    --kynthos-line: light-dark(oklch(0.93 0 0), oklch(0.31 0 0));
+    --kynthos-line-strong: light-dark(oklch(0.9 0 0), oklch(0.36 0 0));
+    --kynthos-line-control: light-dark(oklch(0.62 0 0), oklch(0.58 0 0));
+    --kynthos-field: light-dark(oklch(0.95 0 0), oklch(0.29 0 0));
+
+    --kynthos-accent: light-dark(oklch(0.26 0 0), oklch(0.93 0 0));
+    --kynthos-accent-hover: light-dark(oklch(0.22 0 0), oklch(0.96 0 0));
+    --kynthos-accent-ink: light-dark(oklch(0.26 0 0), oklch(0.93 0 0));
+    --kynthos-accent-tint: light-dark(oklch(0.94 0 0), oklch(0.93 0 0 / 0.14));
+    --kynthos-on-accent: light-dark(oklch(0.995 0 0), oklch(0.16 0 0));
+
+    --kynthos-success: light-dark(oklch(0.535 0.15 151), oklch(0.8 0.13 153));
+    --kynthos-success-tint: light-dark(oklch(0.958 0.017 159.118), oklch(0.8 0.13 153 / 0.16));
+    --kynthos-success-ink: light-dark(oklch(0.48 0.13 151), oklch(0.79 0.13 153));
+    --kynthos-on-success: light-dark(oklch(0.995 0.002 90), oklch(0.2 0.02 150));
+
+    --kynthos-warning: light-dark(oklch(0.66 0.179 49.902), oklch(0.84 0.14 60));
+    --kynthos-warning-tint: light-dark(oklch(0.964 0.021 67.581), oklch(0.84 0.14 60 / 0.16));
+    --kynthos-warning-ink: light-dark(oklch(0.5 0.12 62), oklch(0.82 0.13 62));
+    --kynthos-on-warning: light-dark(oklch(0.2 0.03 60), oklch(0.22 0.04 60));
+
+    --kynthos-danger: light-dark(oklch(0.56 0.19 25), oklch(0.78 0.14 22));
+    --kynthos-danger-hover: light-dark(oklch(0.53 0.19 25), oklch(0.82 0.13 22));
+    --kynthos-danger-tint: light-dark(oklch(0.956 0.017 17.462), oklch(0.78 0.14 22 / 0.16));
+    --kynthos-danger-ink: light-dark(oklch(0.52 0.18 25), oklch(0.79 0.12 22));
+    --kynthos-on-danger: light-dark(oklch(0.995 0.002 90), oklch(0.2 0.02 20));
+
+    --kynthos-tooltip-bg: light-dark(oklch(0.272 0 0), oklch(0.182 0 0));
+    --kynthos-tooltip-fg: light-dark(oklch(0.976 0 0), oklch(0.964 0 0));
+    --kynthos-tooltip-border: light-dark(oklch(0.356 0 0), oklch(0.308 0 0));
+    --kynthos-scrim: light-dark(oklch(0 0 0 / 0.35), oklch(0 0 0 / 0.55));
+
+    --kynthos-selection-bg: light-dark(oklch(0.82 0 0), oklch(0.42 0 0));
+    --kynthos-selection-fg: light-dark(oklch(0.22 0 0), oklch(0.96 0 0));
+
+    --kynthos-focus-ring-halo: light-dark(oklch(0.26 0 0 / 0.3), oklch(0.93 0 0 / 0.35));
+  }
+
+  /* =============================================================================
+     M6 新增四个品牌：aurora（冷青绿）、ember（暖铜橙）、moss（深林绿）、
+     sand（沙金）。每个块完整覆盖：表面/文字/边界/accent 系/三组状态色/
+     提示与遮罩。对比度地板由 scripts/check-contrast.ts 守住。
+     ============================================================================= */
+
+  [data-kynthos-brand='aurora'] {
+    --kynthos-page: light-dark(oklch(0.979 0.007 195), oklch(0.205 0.014 205));
+    --kynthos-surface: light-dark(oklch(0.996 0.004 195), oklch(0.253 0.016 205));
+    --kynthos-inset: light-dark(oklch(0.962 0.009 195), oklch(0.236 0.014 205));
+    --kynthos-hover: light-dark(oklch(0.952 0.011 192), oklch(0.286 0.016 205));
+    --kynthos-hover-strong: light-dark(oklch(0.924 0.013 192), oklch(0.318 0.017 205));
+
+    --kynthos-ink: light-dark(oklch(0.24 0.02 205), oklch(0.966 0.008 190));
+    --kynthos-ink-2: light-dark(oklch(0.46 0.02 205), oklch(0.735 0.012 190));
+    --kynthos-ink-3: light-dark(oklch(0.52 0.02 205), oklch(0.67 0.012 190));
+
+    --kynthos-line: light-dark(oklch(0.932 0.012 195), oklch(0.308 0.014 205));
+    --kynthos-line-strong: light-dark(oklch(0.897 0.014 195), oklch(0.358 0.015 205));
+    --kynthos-line-control: light-dark(oklch(0.6 0.02 200), oklch(0.59 0.018 200));
+    --kynthos-field: light-dark(oklch(0.953 0.01 195), oklch(0.29 0.014 205));
+
+    --kynthos-accent: light-dark(oklch(0.51 0.105 195), oklch(0.8 0.11 190));
+    --kynthos-accent-hover: light-dark(oklch(0.48 0.105 195), oklch(0.84 0.1 190));
+    --kynthos-accent-ink: light-dark(oklch(0.49 0.1 195), oklch(0.8 0.1 190));
+    --kynthos-accent-tint: light-dark(oklch(0.952 0.026 195), oklch(0.8 0.11 190 / 0.16));
+    --kynthos-on-accent: light-dark(oklch(0.995 0.002 90), oklch(0.2 0.015 200));
+
+    --kynthos-success: light-dark(oklch(0.535 0.14 158), oklch(0.8 0.13 158));
+    --kynthos-success-tint: light-dark(oklch(0.958 0.022 165), oklch(0.8 0.13 158 / 0.16));
+    --kynthos-success-ink: light-dark(oklch(0.48 0.12 158), oklch(0.79 0.12 158));
+    --kynthos-on-success: light-dark(oklch(0.995 0.002 90), oklch(0.2 0.02 160));
+
+    --kynthos-warning: light-dark(oklch(0.66 0.17 52), oklch(0.84 0.14 60));
+    --kynthos-warning-tint: light-dark(oklch(0.962 0.022 62), oklch(0.84 0.14 60 / 0.16));
+    --kynthos-warning-ink: light-dark(oklch(0.5 0.12 55), oklch(0.82 0.13 60));
+    --kynthos-on-warning: light-dark(oklch(0.2 0.03 55), oklch(0.22 0.04 60));
+
+    --kynthos-danger: light-dark(oklch(0.56 0.18 25), oklch(0.79 0.13 22));
+    --kynthos-danger-hover: light-dark(oklch(0.53 0.18 25), oklch(0.83 0.12 22));
+    --kynthos-danger-tint: light-dark(oklch(0.955 0.018 20), oklch(0.79 0.13 22 / 0.16));
+    --kynthos-danger-ink: light-dark(oklch(0.52 0.17 25), oklch(0.8 0.11 22));
+    --kynthos-on-danger: light-dark(oklch(0.995 0.002 90), oklch(0.2 0.02 20));
+
+    --kynthos-tooltip-bg: light-dark(oklch(0.27 0.025 205), oklch(0.18 0.012 205));
+    --kynthos-tooltip-fg: light-dark(oklch(0.976 0.006 195), oklch(0.966 0.008 190));
+    --kynthos-tooltip-border: light-dark(oklch(0.356 0.02 205), oklch(0.308 0.014 205));
+    --kynthos-scrim: light-dark(oklch(0.12 0.02 205 / 0.35), oklch(0 0 0 / 0.55));
+
+    --kynthos-selection-bg: light-dark(oklch(0.84 0.055 195), oklch(0.4 0.08 195));
+    --kynthos-selection-fg: light-dark(oklch(0.24 0.02 205), oklch(0.966 0.008 190));
+
+    --kynthos-focus-ring-halo: light-dark(oklch(0.51 0.105 195 / 0.35), oklch(0.8 0.11 190 / 0.4));
+  }
+
+  [data-kynthos-brand='ember'] {
+    --kynthos-page: light-dark(oklch(0.975 0.013 60), oklch(0.205 0.012 45));
+    --kynthos-surface: light-dark(oklch(0.994 0.007 60), oklch(0.255 0.014 45));
+    --kynthos-inset: light-dark(oklch(0.958 0.015 60), oklch(0.238 0.012 45));
+    --kynthos-hover: light-dark(oklch(0.948 0.017 58), oklch(0.288 0.014 45));
+    --kynthos-hover-strong: light-dark(oklch(0.92 0.019 58), oklch(0.318 0.015 45));
+
+    --kynthos-ink: light-dark(oklch(0.25 0.02 45), oklch(0.962 0.008 70));
+    --kynthos-ink-2: light-dark(oklch(0.455 0.022 50), oklch(0.74 0.012 65));
+    --kynthos-ink-3: light-dark(oklch(0.515 0.022 52), oklch(0.67 0.012 65));
+
+    --kynthos-line: light-dark(oklch(0.928 0.014 58), oklch(0.31 0.012 45));
+    --kynthos-line-strong: light-dark(oklch(0.892 0.016 58), oklch(0.36 0.014 45));
+    --kynthos-line-control: light-dark(oklch(0.6 0.022 55), oklch(0.59 0.018 50));
+    --kynthos-field: light-dark(oklch(0.95 0.014 58), oklch(0.292 0.012 45));
+
+    --kynthos-accent: light-dark(oklch(0.52 0.16 40), oklch(0.79 0.13 50));
+    --kynthos-accent-hover: light-dark(oklch(0.49 0.16 40), oklch(0.83 0.12 50));
+    --kynthos-accent-ink: light-dark(oklch(0.49 0.15 38), oklch(0.8 0.11 50));
+    --kynthos-accent-tint: light-dark(oklch(0.952 0.03 45), oklch(0.79 0.13 50 / 0.16));
+    --kynthos-on-accent: light-dark(oklch(0.995 0.002 90), oklch(0.2 0.015 45));
+
+    --kynthos-success: light-dark(oklch(0.535 0.13 150), oklch(0.8 0.12 150));
+    --kynthos-success-tint: light-dark(oklch(0.958 0.02 155), oklch(0.8 0.12 150 / 0.16));
+    --kynthos-success-ink: light-dark(oklch(0.48 0.12 150), oklch(0.79 0.12 150));
+    --kynthos-on-success: light-dark(oklch(0.995 0.002 90), oklch(0.2 0.02 150));
+
+    --kynthos-warning: light-dark(oklch(0.65 0.16 55), oklch(0.83 0.14 62));
+    --kynthos-warning-tint: light-dark(oklch(0.96 0.023 62), oklch(0.83 0.14 62 / 0.16));
+    --kynthos-warning-ink: light-dark(oklch(0.49 0.12 58), oklch(0.82 0.13 62));
+    --kynthos-on-warning: light-dark(oklch(0.2 0.03 55), oklch(0.22 0.04 60));
+
+    --kynthos-danger: light-dark(oklch(0.56 0.18 22), oklch(0.79 0.13 20));
+    --kynthos-danger-hover: light-dark(oklch(0.53 0.18 22), oklch(0.83 0.12 20));
+    --kynthos-danger-tint: light-dark(oklch(0.954 0.018 18), oklch(0.79 0.13 20 / 0.16));
+    --kynthos-danger-ink: light-dark(oklch(0.52 0.17 22), oklch(0.8 0.11 20));
+    --kynthos-on-danger: light-dark(oklch(0.995 0.002 90), oklch(0.2 0.02 20));
+
+    --kynthos-tooltip-bg: light-dark(oklch(0.27 0.025 45), oklch(0.18 0.012 45));
+    --kynthos-tooltip-fg: light-dark(oklch(0.976 0.006 70), oklch(0.962 0.008 70));
+    --kynthos-tooltip-border: light-dark(oklch(0.356 0.02 45), oklch(0.31 0.012 45));
+    --kynthos-scrim: light-dark(oklch(0.14 0.025 40 / 0.35), oklch(0 0 0 / 0.55));
+
+    --kynthos-selection-bg: light-dark(oklch(0.85 0.07 42), oklch(0.42 0.11 48));
+    --kynthos-selection-fg: light-dark(oklch(0.25 0.02 45), oklch(0.962 0.008 70));
+
+    --kynthos-focus-ring-halo: light-dark(oklch(0.52 0.16 40 / 0.35), oklch(0.79 0.13 50 / 0.4));
+  }
+
+  [data-kynthos-brand='moss'] {
+    --kynthos-page: light-dark(oklch(0.977 0.009 140), oklch(0.205 0.012 150));
+    --kynthos-surface: light-dark(oklch(0.995 0.005 140), oklch(0.253 0.014 150));
+    --kynthos-inset: light-dark(oklch(0.96 0.011 140), oklch(0.236 0.012 150));
+    --kynthos-hover: light-dark(oklch(0.95 0.013 140), oklch(0.286 0.014 150));
+    --kynthos-hover-strong: light-dark(oklch(0.922 0.015 140), oklch(0.318 0.015 150));
+
+    --kynthos-ink: light-dark(oklch(0.245 0.018 150), oklch(0.964 0.008 140));
+    --kynthos-ink-2: light-dark(oklch(0.455 0.018 150), oklch(0.735 0.012 140));
+    --kynthos-ink-3: light-dark(oklch(0.515 0.018 150), oklch(0.67 0.012 140));
+
+    --kynthos-line: light-dark(oklch(0.93 0.012 140), oklch(0.308 0.012 150));
+    --kynthos-line-strong: light-dark(oklch(0.895 0.014 140), oklch(0.358 0.014 150));
+    --kynthos-line-control: light-dark(oklch(0.6 0.02 145), oklch(0.59 0.018 145));
+    --kynthos-field: light-dark(oklch(0.952 0.011 140), oklch(0.29 0.012 150));
+
+    --kynthos-accent: light-dark(oklch(0.5 0.1 145), oklch(0.79 0.1 145));
+    --kynthos-accent-hover: light-dark(oklch(0.47 0.1 145), oklch(0.83 0.09 145));
+    --kynthos-accent-ink: light-dark(oklch(0.46 0.09 145), oklch(0.79 0.09 145));
+    --kynthos-accent-tint: light-dark(oklch(0.95 0.025 145), oklch(0.79 0.1 145 / 0.16));
+    --kynthos-on-accent: light-dark(oklch(0.995 0.002 90), oklch(0.2 0.015 150));
+
+    --kynthos-success: light-dark(oklch(0.53 0.12 150), oklch(0.8 0.12 152));
+    --kynthos-success-tint: light-dark(oklch(0.956 0.02 155), oklch(0.8 0.12 152 / 0.16));
+    --kynthos-success-ink: light-dark(oklch(0.475 0.11 150), oklch(0.79 0.11 152));
+    --kynthos-on-success: light-dark(oklch(0.995 0.002 90), oklch(0.2 0.02 150));
+
+    --kynthos-warning: light-dark(oklch(0.66 0.16 62), oklch(0.84 0.13 68));
+    --kynthos-warning-tint: light-dark(oklch(0.962 0.022 68), oklch(0.84 0.13 68 / 0.16));
+    --kynthos-warning-ink: light-dark(oklch(0.5 0.12 62), oklch(0.82 0.12 68));
+    --kynthos-on-warning: light-dark(oklch(0.2 0.03 60), oklch(0.22 0.04 65));
+
+    --kynthos-danger: light-dark(oklch(0.56 0.17 28), oklch(0.79 0.12 25));
+    --kynthos-danger-hover: light-dark(oklch(0.53 0.17 28), oklch(0.83 0.11 25));
+    --kynthos-danger-tint: light-dark(oklch(0.955 0.017 24), oklch(0.79 0.12 25 / 0.16));
+    --kynthos-danger-ink: light-dark(oklch(0.52 0.16 28), oklch(0.8 0.1 25));
+    --kynthos-on-danger: light-dark(oklch(0.995 0.002 90), oklch(0.2 0.02 25));
+
+    --kynthos-tooltip-bg: light-dark(oklch(0.27 0.022 150), oklch(0.18 0.012 150));
+    --kynthos-tooltip-fg: light-dark(oklch(0.976 0.006 140), oklch(0.964 0.008 140));
+    --kynthos-tooltip-border: light-dark(oklch(0.356 0.018 150), oklch(0.308 0.012 150));
+    --kynthos-scrim: light-dark(oklch(0.12 0.02 150 / 0.35), oklch(0 0 0 / 0.55));
+
+    --kynthos-selection-bg: light-dark(oklch(0.85 0.055 145), oklch(0.4 0.075 145));
+    --kynthos-selection-fg: light-dark(oklch(0.245 0.018 150), oklch(0.964 0.008 140));
+
+    --kynthos-focus-ring-halo: light-dark(oklch(0.5 0.1 145 / 0.35), oklch(0.79 0.1 145 / 0.4));
+  }
+
+  [data-kynthos-brand='sand'] {
+    --kynthos-page: light-dark(oklch(0.976 0.012 88), oklch(0.207 0.012 75));
+    --kynthos-surface: light-dark(oklch(0.994 0.006 88), oklch(0.255 0.014 75));
+    --kynthos-inset: light-dark(oklch(0.958 0.014 88), oklch(0.238 0.012 75));
+    --kynthos-hover: light-dark(oklch(0.948 0.016 85), oklch(0.288 0.014 75));
+    --kynthos-hover-strong: light-dark(oklch(0.92 0.018 85), oklch(0.318 0.015 75));
+
+    --kynthos-ink: light-dark(oklch(0.25 0.018 75), oklch(0.962 0.008 85));
+    --kynthos-ink-2: light-dark(oklch(0.455 0.02 78), oklch(0.74 0.012 80));
+    --kynthos-ink-3: light-dark(oklch(0.515 0.02 80), oklch(0.67 0.012 80));
+
+    --kynthos-line: light-dark(oklch(0.928 0.013 85), oklch(0.31 0.012 75));
+    --kynthos-line-strong: light-dark(oklch(0.893 0.015 85), oklch(0.36 0.014 75));
+    --kynthos-line-control: light-dark(oklch(0.6 0.02 80), oklch(0.59 0.018 80));
+    --kynthos-field: light-dark(oklch(0.95 0.013 85), oklch(0.292 0.012 75));
+
+    /* 沙金：亮色主色偏暗，配深色内容色；这是唯一“深字压浅金”的品牌。
+       hover 反向提亮（深字压在更亮的金上才保持 4.5:1），与其他品牌相反。 */
+    --kynthos-accent: light-dark(oklch(0.6 0.115 80), oklch(0.84 0.12 85));
+    --kynthos-accent-hover: light-dark(oklch(0.635 0.115 80), oklch(0.87 0.11 85));
+    --kynthos-accent-ink: light-dark(oklch(0.47 0.1 80), oklch(0.83 0.1 85));
+    --kynthos-accent-tint: light-dark(oklch(0.95 0.028 85), oklch(0.84 0.12 85 / 0.16));
+    --kynthos-on-accent: light-dark(oklch(0.18 0.03 80), oklch(0.2 0.03 80));
+
+    --kynthos-success: light-dark(oklch(0.53 0.12 148), oklch(0.8 0.12 150));
+    --kynthos-success-tint: light-dark(oklch(0.956 0.02 152), oklch(0.8 0.12 150 / 0.16));
+    --kynthos-success-ink: light-dark(oklch(0.475 0.11 148), oklch(0.79 0.11 150));
+    --kynthos-on-success: light-dark(oklch(0.995 0.002 90), oklch(0.2 0.02 150));
+
+    --kynthos-warning: light-dark(oklch(0.66 0.16 58), oklch(0.84 0.13 66));
+    --kynthos-warning-tint: light-dark(oklch(0.962 0.022 65), oklch(0.84 0.13 66 / 0.16));
+    --kynthos-warning-ink: light-dark(oklch(0.5 0.12 60), oklch(0.82 0.12 66));
+    --kynthos-on-warning: light-dark(oklch(0.2 0.03 58), oklch(0.22 0.04 62));
+
+    --kynthos-danger: light-dark(oklch(0.55 0.17 32), oklch(0.78 0.13 30));
+    --kynthos-danger-hover: light-dark(oklch(0.52 0.17 32), oklch(0.82 0.12 30));
+    --kynthos-danger-tint: light-dark(oklch(0.954 0.018 28), oklch(0.78 0.13 30 / 0.16));
+    --kynthos-danger-ink: light-dark(oklch(0.51 0.16 32), oklch(0.8 0.11 30));
+    --kynthos-on-danger: light-dark(oklch(0.995 0.002 90), oklch(0.2 0.02 28));
+
+    --kynthos-tooltip-bg: light-dark(oklch(0.27 0.022 80), oklch(0.18 0.012 75));
+    --kynthos-tooltip-fg: light-dark(oklch(0.976 0.006 85), oklch(0.962 0.008 85));
+    --kynthos-tooltip-border: light-dark(oklch(0.356 0.018 80), oklch(0.31 0.012 75));
+    --kynthos-scrim: light-dark(oklch(0.14 0.025 80 / 0.35), oklch(0 0 0 / 0.55));
+
+    --kynthos-selection-bg: light-dark(oklch(0.86 0.06 82), oklch(0.42 0.085 82));
+    --kynthos-selection-fg: light-dark(oklch(0.25 0.018 75), oklch(0.962 0.008 85));
+
+    --kynthos-focus-ring-halo: light-dark(oklch(0.6 0.115 80 / 0.35), oklch(0.84 0.12 85 / 0.4));
+  }
+
+  /* =============================================================================
+     代码块底色：文档站示例源码与 CodeSample 共用（Tailwind 桥接为 bg-code）。
+     语法高亮的配色由文档站的 shiki 主题提供，不在这里维护第二套色值。
+     域 token，不进公共组件词汇表。
+     ============================================================================= */
+  :root,
+  [data-kynthos-theme],
+  [data-kynthos-brand] {
+    --kynthos-syntax-bg: light-dark(#f6f8fa, #24292e);
+  }
+}
