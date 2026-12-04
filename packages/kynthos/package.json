@@ -3,6 +3,11 @@
   "version": "0.6.0",
   "description": "Kynthos design system — React 19 components, tokens, and themes.",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dela-Agent-Project/kynthos-ui.git",
+    "directory": "packages/kynthos"
+  },
   "type": "module",
   "sideEffects": [
     "**/*.css"

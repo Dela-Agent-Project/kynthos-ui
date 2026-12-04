@@ -24,7 +24,6 @@
     "site/src",
     "site/*.ts",
     "packages/kynthos/src",
-    "packages/cli/src",
     "scripts",
     "vite.config.ts"
   ],

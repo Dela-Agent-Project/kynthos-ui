@@ -8,9 +8,9 @@ Dela 的设计系统：设计 token、React 组件库与文档站。线上地址
 
 ```
 Dela_UI/
-├── GOAL.md                 计划书：为什么做、阶段、验收标准
-├── AGENTS.md               施工规范：技术栈、目录边界、token 与组件规则
-├── progress.md             进度账本：状态面板 + 倒序流水
+├── GOAL.md                 计划书：为什么做、阶段、验收标准（本地文档，未入库）
+├── AGENTS.md               施工规范：技术栈、目录边界、token 与组件规则（本地文档，未入库）
+├── progress.md             进度账本：状态面板 + 倒序流水（本地文档，未入库）
 ├── astryx/                 参考源码（只读，不进仓库）
 ├── research/               研读笔记与视觉检查截图（不进仓库）
 ├── scripts/                lint-styles.ts、check-parity.ts、visual-check.ts
@@ -54,7 +54,7 @@ npm run deploy       # build + wrangler deploy（ui.changyo.me）
 
 ## 组件写法
 
-组件实现与测试在 `packages/kynthos/src/components/<Name>/`，文档与 demo 在 `site/src/components/<Name>/`；文档站只从 `@kynthos/ui` 公共入口导入。根元素带 `data-slot` 与稳定类名 `kynthos-<kebab>`，视觉 props 反射为 `data-*`；变体用 `cva`，样式只消费 token。细节与验收口径见 [AGENTS.md](./AGENTS.md)。
+组件实现与测试在 `packages/kynthos/src/components/<Name>/`，文档与 demo 在 `site/src/components/<Name>/`；文档站只从 `@kynthos/ui` 公共入口导入。根元素带 `data-slot` 与稳定类名 `kynthos-<kebab>`，视觉 props 反射为 `data-*`；变体用 `cva`，样式只消费 token。细节与验收口径见 AGENTS.md（本地文档，未入库）。
 
 ## 许可
 

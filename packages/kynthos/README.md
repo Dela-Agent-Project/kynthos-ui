@@ -54,7 +54,7 @@ The CSS is a separate file. Import `@kynthos/ui/kynthos.css` once at the applica
 
 The full list with subpath names and brand themes is available from the companion CLI: `npx kynthos list`.
 
-To own the source instead of depending on the published package, the companion CLI can copy components into your project: `npx kynthos add Button Dialog` (add `--force` to overwrite existing files). See `packages/cli/README.md` for details.
+To own the source instead of depending on the published package, the companion CLI can copy components into your project: `npx kynthos add Button Dialog` (add `--force` to overwrite existing files). See the [CLI README](https://github.com/Dela-Agent-Project/kynthos-cli#readme) for details.
 
 ## License
 
